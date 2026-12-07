@@ -442,6 +442,20 @@ html.cv-lock{overflow:hidden}
 .reach-txt a:hover{text-decoration-color:var(--signal)}
 .copy{display:grid;place-items:center;width:38px;height:38px;flex:none;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--fr4);transition:color .2s,border-color .2s}
 .copy:hover{color:var(--silk);border-color:var(--signal)}
+.reach-loc{padding:0!important;transition:transform .35s var(--ease),border-color .3s}
+.reach-map{display:flex;align-items:center;gap:14px;width:100%;min-width:0;padding:12px 14px;border-radius:inherit;text-decoration:none;color:inherit}
+.reach-map:focus-visible{outline-offset:-3px;border-radius:14px}
+.reach-map .reach-ico{transition:border-color .3s,box-shadow .3s,transform .35s var(--ease)}
+.reach-map .reach-ico .ico{transition:transform .35s var(--ease)}
+.reach-map .reach-txt b{background:linear-gradient(var(--signal),var(--signal)) left bottom/0 1px no-repeat;padding-bottom:1px;transition:background-size .35s var(--ease);justify-self:start}
+.reach-map .reach-txt small{color:var(--fr4);font-size:.82rem;line-height:1.35}
+.reach-go{display:grid;place-items:center;width:38px;height:38px;flex:none;border-radius:10px;border:1px solid var(--line);color:var(--fr4);transition:color .2s,border-color .2s,transform .35s var(--ease)}
+.reach-loc:hover,.reach-loc:has(.reach-map:focus-visible){transform:translateX(4px);border-color:rgba(79,224,196,.45)}
+.reach-loc:hover .reach-ico,.reach-loc:has(.reach-map:focus-visible) .reach-ico{border-color:rgba(79,224,196,.55);box-shadow:0 0 0 4px rgba(79,224,196,.1),0 0 18px rgba(79,224,196,.35)}
+.reach-loc:hover .reach-ico .ico{transform:translateY(-2px)}
+.reach-loc:hover .reach-txt b,.reach-loc:has(.reach-map:focus-visible) .reach-txt b{background-size:100% 1px}
+.reach-loc:hover .reach-go,.reach-loc:has(.reach-map:focus-visible) .reach-go{color:var(--silk);border-color:var(--signal);transform:translate(2px,-2px)}
+@media (max-width:520px){.reach-map{gap:12px;padding:12px}.reach-go{width:34px;height:34px}}
 .form{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:clamp(18px,3vw,30px);border-radius:var(--r-lg)}
 .field{display:grid;gap:6px;min-width:0}
 .field.full,.form-actions,.form-note{grid-column:1 / -1}
@@ -475,6 +489,7 @@ footer nav a:hover{border-color:var(--signal);transform:translateY(-2px)}
   .glow{animation:none}
   [data-reveal].pre,[data-reveal="left"].pre,[data-reveal="right"].pre,[data-reveal="zoom"].pre{transform:none}
   .in .chip{animation-name:fade-in}
+  .reach-loc:hover,.reach-loc:has(.reach-map:focus-visible),.reach-loc:hover .reach-go,.reach-loc:hover .reach-ico .ico{transform:none}
 }
 @keyframes fade-in{from{opacity:.15}}
 </style>
@@ -909,9 +924,12 @@ footer nav a:hover{border-color:var(--signal);transform:translateY(-2px)}
           <div class="reach-txt"><span>LinkedIn</span><a href="https://www.linkedin.com/in/adwin-jannes-t-9a4121279" target="_blank" rel="noopener">linkedin.com/in/adwin-jannes-t-9a4121279</a></div>
           <button class="copy" type="button" data-copy="https://www.linkedin.com/in/adwin-jannes-t-9a4121279" aria-label="Copy LinkedIn address"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg></button>
         </li>
-        <li class="glass">
-          <span class="reach-ico"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg></span>
-          <div class="reach-txt"><span>Location</span><b>Kanyakumari District, Tamil Nadu, India 629166</b></div>
+        <li class="glass reach-loc">
+          <a class="reach-map" href="https://www.google.com/maps/place/RC+street/@8.2836257,77.2962534,16.98z/data=!4m15!1m8!3m7!1s0x3b045603496cf131:0x93be6c19fd88082!2sMekkamandapam,+Tamil+Nadu+629166!3b1!8m2!3d8.2834968!4d77.296542!16s%2Fm%2F0l8pscp!3m5!1s0x3b045735e2df9887:0xc038634f200b12f2!8m2!3d8.2834062!4d77.3034401!16s%2Fg%2F11lkfk2vpf" target="_blank" rel="noopener noreferrer" aria-label="Location: RC Street, Mekkamandapam, Kanyakumari District, Tamil Nadu, India. Opens Google Maps in a new tab">
+            <span class="reach-ico"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg></span>
+            <span class="reach-txt"><span>Location</span><b>RC Street, Mekkamandapam</b><small>Kanyakumari District, Tamil Nadu, India</small></span>
+            <span class="reach-go" aria-hidden="true"><svg class="ico"><use href="#i-ext"/></svg></span>
+          </a>
         </li>
       </ul>
 
