@@ -18,7 +18,7 @@
   --silk:#eaf2ef;      /* silkscreen white, primary text */
   --fr4:#94aba7;       /* muted text */
   --copper:#f2a45c;    /* copper, warm accent */
-  --signal:#4fe0c4;    /* live signal, cool accent */git pull origin main
+  --signal:#4fe0c4;    /* live signal, cool accent */
   --gold:#f7d590;      /* ENIG finish, gradient midpoint */
   --line:rgba(234,242,239,.13);
   --grad:linear-gradient(100deg,var(--copper),var(--gold) 38%,var(--signal));
@@ -102,6 +102,9 @@ button{cursor:pointer}
 @keyframes bg-node{0%,100%{opacity:.45;transform:scale(.8)}50%{opacity:1;transform:scale(1.25)}}
 @media (max-width:899px){.board-art{max-width:48vw;opacity:.36}}
 @media (max-width:560px){.board-art{max-width:62vw;opacity:.26}}
+/* phones and tablets: the edge artwork holds still while the page is being scrolled, then carries on
+   (repainting ~2000 animated SVG shapes every scroll frame made scrolling stutter on phones) */
+.bg.is-scrolling .board-art *{animation-play-state:paused}
 /* reduced motion: keep the background alive but slower; the binary stream rests */
 @media (prefers-reduced-motion:reduce){.board-art .stream{animation:none}.board-art .scroll{animation-duration:16s!important}.board-art .sig path{opacity:.6}}
 #traces{position:absolute;inset:0;z-index:3;width:100%;height:100%;
@@ -128,13 +131,13 @@ button{cursor:pointer}
 .btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 20px;border-radius:12px;border:1px solid transparent;font:600 .95rem/1 var(--font-body);text-decoration:none;overflow:hidden;transition:transform .25s var(--ease),box-shadow .25s,background .25s,border-color .25s}
 .btn-primary{background:var(--grad);color:#06181d;box-shadow:0 12px 30px -12px rgba(242,164,92,.6)}
 .btn-primary::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%);transition:transform .7s var(--ease)}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 38px -12px rgba(79,224,196,.6)}
-.btn-primary:hover::after{transform:translateX(120%)}
+@media (hover:hover){.btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 38px -12px rgba(79,224,196,.6)}}
+@media (hover:hover){.btn-primary:hover::after{transform:translateX(120%)}}
 .btn-glass{background:rgba(234,242,239,.07);border-color:var(--line);color:var(--silk);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.btn-glass:hover{transform:translateY(-2px);border-color:rgba(79,224,196,.55);background:rgba(79,224,196,.1)}
+@media (hover:hover){.btn-glass:hover{transform:translateY(-2px);border-color:rgba(79,224,196,.55);background:rgba(79,224,196,.1)}}
 .btn-text{padding:13px 6px;color:var(--silk);background:none}
 .btn-text::before{content:"";position:absolute;left:6px;right:6px;bottom:8px;height:2px;background:var(--grad);transform-origin:left;transform:scaleX(.25);transition:transform .35s var(--ease)}
-.btn-text:hover::before{transform:scaleX(1)}
+@media (hover:hover){.btn-text:hover::before{transform:scaleX(1)}}
 .btn-sm{padding:10px 14px;font-size:.88rem;border-radius:10px}
 
 /* ---------- navigation ---------- */
@@ -251,12 +254,12 @@ h4{font-family:var(--font-display);font-variation-settings:"wdth" 104,"wght" 600
 /* skills: cards shaped like IC packages */
 .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:26px 32px}
 .skill{position:relative;height:100%;padding:22px 22px 20px;border-radius:14px;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--lift,0px));transition:transform .35s var(--ease),border-color .3s}
-.skill:hover{--lift:-6px;border-color:rgba(79,224,196,.45)}
+@media (hover:hover){.skill:hover{--lift:-6px;border-color:rgba(79,224,196,.45)}}
 .skill::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(79,224,196,.16),transparent 62%);opacity:0;transition:opacity .35s;pointer-events:none}
-.skill:hover::after{opacity:1}
+@media (hover:hover){.skill:hover::after{opacity:1}}
 .pins{position:absolute;top:20px;bottom:20px;width:7px;background:linear-gradient(180deg,var(--copper),var(--gold),var(--signal),var(--copper));background-size:100% 300%;-webkit-mask:repeating-linear-gradient(180deg,#000 0 5px,transparent 5px 13px);mask:repeating-linear-gradient(180deg,#000 0 5px,transparent 5px 13px);opacity:.42;transition:opacity .3s}
 .pins.l{left:-8px}.pins.r{right:-8px}
-.skill:hover .pins{opacity:1;animation:pinflow 1.5s linear infinite}
+@media (hover:hover){.skill:hover .pins{opacity:1;animation:pinflow 1.5s linear infinite}}
 @keyframes pinflow{to{background-position:0 -300%}}
 .pin1{position:absolute;left:11px;top:11px;width:6px;height:6px;border-radius:50%;background:var(--fr4);opacity:.55}
 .skill-top{display:flex;align-items:center;gap:14px;margin-bottom:16px}
@@ -283,10 +286,10 @@ h4{font-family:var(--font-display);font-variation-settings:"wdth" 104,"wght" 600
 /* engineering capabilities */
 .caps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
 .cap-item{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:14px;font-weight:500;line-height:1.3;transition:transform .5s var(--ease),opacity .8s var(--ease),border-color .3s;transition-delay:var(--d,0ms)}
-.cap-item:hover{transform:translateY(-4px);border-color:rgba(79,224,196,.45)}
+@media (hover:hover){.cap-item:hover{transform:translateY(-4px);border-color:rgba(79,224,196,.45)}}
 .cap-ico{display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:12px;background:rgba(5,21,26,.6);border:1px solid var(--line);transition:border-color .3s,box-shadow .3s}
 .cap-ico .ico{width:24px;height:24px;stroke:url(#g-ct)}
-.cap-item:hover .cap-ico{border-color:rgba(79,224,196,.55);box-shadow:0 0 18px rgba(79,224,196,.3)}
+@media (hover:hover){.cap-item:hover .cap-ico{border-color:rgba(79,224,196,.55);box-shadow:0 0 18px rgba(79,224,196,.3)}}
 @keyframes spin{to{transform:rotate(360deg)}}
 
 /* academic project */
@@ -335,7 +338,7 @@ h4{font-family:var(--font-display);font-variation-settings:"wdth" 104,"wght" 600
 /* education */
 .edu{display:grid;grid-template-columns:1.15fr 1fr;grid-template-rows:auto auto;gap:18px}
 .edu-card{position:relative;display:grid;align-content:start;gap:8px;padding:clamp(20px,3vw,30px);border-radius:var(--r-lg);overflow:hidden;transition:transform .5s var(--ease),opacity .8s var(--ease),border-color .3s;transition-delay:var(--d,0ms)}
-.edu-card:hover{transform:translateY(-4px);border-color:rgba(242,164,92,.45)}
+@media (hover:hover){.edu-card:hover{transform:translateY(-4px);border-color:rgba(242,164,92,.45)}}
 .edu-card.main{grid-row:span 2;align-content:space-between;gap:26px;background:linear-gradient(150deg,rgba(242,164,92,.16),rgba(234,242,239,.04) 45%,rgba(79,224,196,.13))}
 .edu-card p{color:var(--fr4)}
 .edu-card .school{color:#d6e2de}
@@ -352,8 +355,8 @@ h4{font-family:var(--font-display);font-variation-settings:"wdth" 104,"wght" 600
 .certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:16px}
 .cert{position:relative;display:flex;gap:16px;align-items:flex-start;padding:20px;border-radius:var(--r-md);transition:transform .5s var(--ease),opacity .8s var(--ease);transition-delay:var(--d,0ms)}
 .cert::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:var(--grad);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .35s;pointer-events:none}
-.cert:hover{transform:translateX(6px)}
-.cert:hover::before{opacity:1}
+@media (hover:hover){.cert:hover{transform:translateX(6px)}}
+@media (hover:hover){.cert:hover::before{opacity:1}}
 .cert-ico{display:grid;place-items:center;width:46px;height:46px;flex:none;border-radius:50%;background:rgba(5,21,26,.6);border:1px solid var(--line)}
 .cert-ico .ico{width:24px;height:24px;stroke:url(#g-ct)}
 .cert h3{font-size:1.1rem}
@@ -365,12 +368,15 @@ h4{font-family:var(--font-display);font-variation-settings:"wdth" 104,"wght" 600
 .cert-open{position:absolute;inset:0;z-index:1;width:100%;padding:0;border:0;border-radius:inherit;background:transparent;cursor:pointer}
 .cert-open:focus-visible{outline-offset:-3px;border-radius:var(--r-md)}
 .cert-ico{transition:border-color .3s,box-shadow .3s}
-.cert:hover .cert-ico,.cert:has(.cert-open:focus-visible) .cert-ico{border-color:rgba(79,224,196,.55);box-shadow:0 0 0 4px rgba(79,224,196,.1),0 0 18px rgba(79,224,196,.35)}
+.cert:has(.cert-open:focus-visible) .cert-ico{border-color:rgba(79,224,196,.55);box-shadow:0 0 0 4px rgba(79,224,196,.1),0 0 18px rgba(79,224,196,.35)}
+@media (hover:hover){.cert:hover .cert-ico{border-color:rgba(79,224,196,.55);box-shadow:0 0 0 4px rgba(79,224,196,.1),0 0 18px rgba(79,224,196,.35)}}
 .cert p.cert-view{display:inline-flex;align-items:center;gap:7px;margin-top:10px;color:var(--signal);font-size:.88rem;font-weight:500}
 .cert-view .ico{width:1.1em;height:1.1em;transition:transform .35s var(--ease)}
-.cert:hover .cert-view .ico,.cert:has(.cert-open:focus-visible) .cert-view .ico{transform:scale(1.18)}
+.cert:has(.cert-open:focus-visible) .cert-view .ico{transform:scale(1.18)}
+@media (hover:hover){.cert:hover .cert-view .ico{transform:scale(1.18)}}
 .cert-view span{background:linear-gradient(currentColor,currentColor) left bottom/0 1px no-repeat;transition:background-size .35s var(--ease)}
-.cert:hover .cert-view span,.cert:has(.cert-open:focus-visible) .cert-view span{background-size:100% 1px}
+.cert:has(.cert-open:focus-visible) .cert-view span{background-size:100% 1px}
+@media (hover:hover){.cert:hover .cert-view span{background-size:100% 1px}}
 
 /* certificate PDF viewer */
 html.cv-lock{overflow:hidden}
@@ -419,11 +425,11 @@ html.cv-lock{overflow:hidden}
 .extra::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--grad);opacity:.8}
 .extra-group{position:relative;display:flex;flex-direction:column;gap:16px;padding:clamp(22px,3vw,32px);transition:background .35s}
 .extra-group + .extra-group::before{content:"";position:absolute;left:0;top:14%;bottom:14%;width:1px;background:linear-gradient(180deg,transparent,rgba(234,242,239,.18) 20%,rgba(234,242,239,.18) 80%,transparent)}
-.extra-group:hover{background:linear-gradient(180deg,rgba(79,224,196,.06),transparent 70%)}
+@media (hover:hover){.extra-group:hover{background:linear-gradient(180deg,rgba(79,224,196,.06),transparent 70%)}}
 .extra-top{display:flex;align-items:center;gap:14px}
 .extra-ico{display:grid;place-items:center;width:48px;height:48px;flex:none;border-radius:13px;background:rgba(5,21,26,.6);border:1px solid var(--line);transition:border-color .3s,box-shadow .3s,transform .35s var(--ease)}
 .extra-ico .ico{width:26px;height:26px;stroke:url(#g-ct)}
-.extra-group:hover .extra-ico{transform:translateY(-2px);border-color:rgba(79,224,196,.55);box-shadow:0 0 18px rgba(79,224,196,.3)}
+@media (hover:hover){.extra-group:hover .extra-ico{transform:translateY(-2px);border-color:rgba(79,224,196,.55);box-shadow:0 0 18px rgba(79,224,196,.3)}}
 .extra-tool{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font-weight:500}
 .extra-tool span{color:var(--fr4);font-size:.85rem;font-weight:400}
 @media (max-width:900px){
@@ -480,7 +486,7 @@ footer{position:relative;z-index:1;max-width:1200px;margin:clamp(60px,9vw,110px)
 footer .f-name{color:var(--silk);font-family:var(--font-display);font-variation-settings:"wdth" 108,"wght" 650}
 footer nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px}
 footer nav a{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border-radius:10px;border:1px solid var(--line);text-decoration:none;color:var(--silk);transition:border-color .2s,transform .25s var(--ease)}
-footer nav a:hover{border-color:var(--signal);transform:translateY(-2px)}
+@media (hover:hover){footer nav a:hover{border-color:var(--signal);transform:translateY(-2px)}}
 
 .toast{position:fixed;left:50%;bottom:24px;z-index:80;max-width:min(92vw,460px);padding:12px 18px;border-radius:12px;background:rgba(11,37,45,.96);border:1px solid rgba(79,224,196,.45);box-shadow:0 20px 50px -15px #000;font-size:.94rem;transform:translate(-50%,24px);opacity:0;visibility:hidden;transition:opacity .3s,transform .3s var(--ease),visibility .3s}
 .toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
@@ -1094,8 +1100,12 @@ function initTraces() {
   const ri = (a, b) => Math.floor(rand(a, b + 1));
   function size() {
     const d = Math.min(window.devicePixelRatio || 1, 1.5);
-    W = innerWidth; H = innerHeight;
+    // a phone's address bar sliding in or out changes only the height: keep the canvas (no clear, no flash)
+    const sameW = W === innerWidth;
+    if (sameW && innerHeight <= H) return;
+    H = sameW ? Math.max(H, innerHeight) : innerHeight; W = innerWidth;
     cvs.width = Math.round(W * d); cvs.height = Math.round(H * d);
+    cvs.style.height = H + 'px';
     ctx.setTransform(d, 0, 0, d, 0, 0);
   }
   function make(x0, y0) {
@@ -1392,9 +1402,10 @@ function initPcb() {
   const pin = $('#hero-pin'), hero = $('#hero'), stage = $('#pcb-stage');
   if (!pin || !hero || !stage) return;
   const wide = matchMedia('(min-width: 900px)');
-  let pinned = false, len = 1, ticking = false, last = -1, e = 0, viewer = null;
+  let pinned = false, len = 1, ticking = false, last = -1, e = 0, viewer = null, vh = innerHeight, vw = innerWidth;
   function layout() {
     pinned = wide.matches;
+    vh = innerHeight; vw = innerWidth;
     pin.classList.toggle('pinned', pinned);
     len = pinned ? Math.round(innerHeight * .75) : 0;
     pin.style.setProperty('--pin-len', len + 'px');
@@ -1405,7 +1416,7 @@ function initPcb() {
   function progress() {
     if (pinned) return clamp((scrollY - (pin.getBoundingClientRect().top + scrollY)) / (len || 1), 0, 1);
     // not pinned: start from the exploded view as soon as the model is on screen (or at the top of the page)
-    const vh = innerHeight, top = stage.getBoundingClientRect().top + scrollY;
+    const top = stage.getBoundingClientRect().top + scrollY;   // vh: set in layout(), steady while the address bar moves
     return clamp((scrollY - Math.max(0, top - vh * .8)) / (vh * .45), 0, 1);
   }
   function update() {
@@ -1417,7 +1428,8 @@ function initPcb() {
     if (viewer) viewer.set(e);
   }
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-  addEventListener('resize', layout);
+  // phones fire resize whenever the address bar slides; only re-measure for real size changes
+  addEventListener('resize', () => { if (wide.matches || innerWidth !== vw) layout(); });
   if (wide.addEventListener) wide.addEventListener('change', layout);
   layout();
   // the model ships as a small classic script, so it also loads when the page is opened from a folder
@@ -1667,6 +1679,19 @@ function initScroll() {
 }
 
 /* ---------- pointer: card tilt, glow, cursor light ---------- */
+/* ---------- background: rest the edge artwork while a touch screen scrolls ---------- */
+function initBgScroll() {
+  const bg = $('.bg'); if (!bg) return;
+  const touchy = matchMedia('(max-width: 899px), (pointer: coarse)');
+  let timer = 0, on = false;
+  addEventListener('scroll', () => {
+    if (!touchy.matches) return;
+    if (!on) { on = true; bg.classList.add('is-scrolling'); }
+    clearTimeout(timer);
+    timer = setTimeout(() => { on = false; bg.classList.remove('is-scrolling'); }, 180);
+  }, { passive: true });
+}
+
 function initPointer() {
   if (!fine) return;
   const tilt = reduce ? 4 : 9;
@@ -2012,7 +2037,7 @@ function initCopy() {
   $('.reach')?.addEventListener('touchstart', () => {}, { passive: true }); // lets iOS show the :active card highlight on tap
 }
 
-const boot = [initName, initPcb, initAntenna, initReveal, initCounts, initScroll, initPointer, initNav, initResume, initCertificates, initContact, initCopy, initTraces];
+const boot = [initName, initPcb, initAntenna, initReveal, initCounts, initScroll, initBgScroll, initPointer, initNav, initResume, initCertificates, initContact, initCopy, initTraces];
 boot.forEach(fn => { try { fn(); } catch (err) { console.error(fn.name, err); } });
 })();
 </script>
