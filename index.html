@@ -434,7 +434,7 @@ html.cv-lock{overflow:hidden}
 /* contact */
 .contact{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(22px,4vw,48px);align-items:start}
 .reach{display:grid;gap:10px}
-.reach li{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:14px;min-width:0}
+.reach li{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:14px;min-width:0;transition:transform .35s var(--ease),border-color .3s}
 .reach-ico{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:11px;background:rgba(5,21,26,.6);border:1px solid var(--line);color:var(--signal)}
 .reach-txt{min-width:0;flex:1;display:grid}
 .reach-txt span{color:var(--fr4);font-size:.82rem}
@@ -442,19 +442,22 @@ html.cv-lock{overflow:hidden}
 .reach-txt a:hover{text-decoration-color:var(--signal)}
 .copy{display:grid;place-items:center;width:38px;height:38px;flex:none;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--fr4);transition:color .2s,border-color .2s}
 .copy:hover{color:var(--silk);border-color:var(--signal)}
-.reach-loc{padding:0!important;transition:transform .35s var(--ease),border-color .3s}
+.reach-loc{padding:0!important}
 .reach-map{display:flex;align-items:center;gap:14px;width:100%;min-width:0;padding:12px 14px;border-radius:inherit;text-decoration:none;color:inherit}
 .reach-map:focus-visible{outline-offset:-3px;border-radius:14px}
-.reach-map .reach-ico{transition:border-color .3s,box-shadow .3s,transform .35s var(--ease)}
-.reach-map .reach-ico .ico{transition:transform .35s var(--ease)}
+.reach .reach-ico{transition:border-color .3s,box-shadow .3s,transform .35s var(--ease)}
+.reach .reach-ico .ico{transition:transform .35s var(--ease)}
 .reach-map .reach-txt b{background:linear-gradient(var(--signal),var(--signal)) left bottom/0 1px no-repeat;padding-bottom:1px;transition:background-size .35s var(--ease);justify-self:start}
 .reach-map .reach-txt small{color:var(--fr4);font-size:.82rem;line-height:1.35}
 .reach-go{display:grid;place-items:center;width:38px;height:38px;flex:none;border-radius:10px;border:1px solid var(--line);color:var(--fr4);transition:color .2s,border-color .2s,transform .35s var(--ease)}
-.reach-loc:hover,.reach-loc:has(.reach-map:focus-visible){transform:translateX(4px);border-color:rgba(79,224,196,.45)}
-.reach-loc:hover .reach-ico,.reach-loc:has(.reach-map:focus-visible) .reach-ico{border-color:rgba(79,224,196,.55);box-shadow:0 0 0 4px rgba(79,224,196,.1),0 0 18px rgba(79,224,196,.35)}
-.reach-loc:hover .reach-ico .ico{transform:translateY(-2px)}
-.reach-loc:hover .reach-txt b,.reach-loc:has(.reach-map:focus-visible) .reach-txt b{background-size:100% 1px}
-.reach-loc:hover .reach-go,.reach-loc:has(.reach-map:focus-visible) .reach-go{color:var(--silk);border-color:var(--signal);transform:translate(2px,-2px)}
+/* one interaction for all four contact cards (hover, touch, keyboard) */
+.reach li:hover,.reach li:active,.reach li:has(:focus-visible){transform:translateX(4px);border-color:rgba(79,224,196,.45)}
+.reach li:hover .reach-ico,.reach li:active .reach-ico,.reach li:has(:focus-visible) .reach-ico{border-color:rgba(79,224,196,.55);box-shadow:0 0 0 4px rgba(79,224,196,.1),0 0 18px rgba(79,224,196,.35)}
+.reach li:hover .reach-ico .ico,.reach li:active .reach-ico .ico{transform:translateY(-2px)}
+.reach li:hover .reach-txt a,.reach li:active .reach-txt a,.reach li:has(:focus-visible) .reach-txt a{text-decoration-color:var(--signal)}
+.reach-loc:hover .reach-txt b,.reach-loc:active .reach-txt b,.reach-loc:has(:focus-visible) .reach-txt b{background-size:100% 1px}
+.reach li:hover .copy,.reach li:active .copy,.reach li:has(:focus-visible) .copy{color:var(--silk);border-color:var(--signal)}
+.reach-loc:hover .reach-go,.reach-loc:active .reach-go,.reach-loc:has(:focus-visible) .reach-go{color:var(--silk);border-color:var(--signal);transform:translate(2px,-2px)}
 @media (max-width:520px){.reach-map{gap:12px;padding:12px}.reach-go{width:34px;height:34px}}
 .form{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:clamp(18px,3vw,30px);border-radius:var(--r-lg)}
 .field{display:grid;gap:6px;min-width:0}
@@ -489,7 +492,7 @@ footer nav a:hover{border-color:var(--signal);transform:translateY(-2px)}
   .glow{animation:none}
   [data-reveal].pre,[data-reveal="left"].pre,[data-reveal="right"].pre,[data-reveal="zoom"].pre{transform:none}
   .in .chip{animation-name:fade-in}
-  .reach-loc:hover,.reach-loc:has(.reach-map:focus-visible),.reach-loc:hover .reach-go,.reach-loc:hover .reach-ico .ico{transform:none}
+  .reach li:hover,.reach li:active,.reach li:has(:focus-visible),.reach li:hover .reach-ico .ico,.reach li:active .reach-ico .ico,.reach-loc:hover .reach-go,.reach-loc:active .reach-go,.reach-loc:has(:focus-visible) .reach-go{transform:none}
 }
 @keyframes fade-in{from{opacity:.15}}
 </style>
@@ -2006,6 +2009,7 @@ function initContact() {
 
 function initCopy() {
   $$('[data-copy]').forEach(b => b.addEventListener('click', () => copyText(b.dataset.copy, 'Copied.')));
+  $('.reach')?.addEventListener('touchstart', () => {}, { passive: true }); // lets iOS show the :active card highlight on tap
 }
 
 const boot = [initName, initPcb, initAntenna, initReveal, initCounts, initScroll, initPointer, initNav, initResume, initCertificates, initContact, initCopy, initTraces];
