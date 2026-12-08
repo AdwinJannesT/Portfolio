@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bore Motor Controller: How It Works</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="claude:search" content="An interactive 3D walkthrough of an ESP32 bore motor controller that switches a borewell pump on and off by SMS or missed call. Step through plain-language stages while the camera flies around a cut-away borewell, overhead tank, starter panel, controller board, GSM modem, cell tower and an iPhone-style phone. Shows a normal start and a dry-run fault stop with moving signals, pumping water and live text messages. A 3D working-principle explainer or system animation.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a friendly site engineer walking you round the pump, one thing at a time
+   IDEA: a real farm borewell in 3D, cut open so you can see the pump, with every signal visibly travelling
+   PICTURE: the 3D scene fills the screen; camera moves to the part that matters; phones fill with messages
+   COLOUR and TYPE: daylight sky and soil, deep navy story card; cyan sensors, amber control, red mains, violet radio; Inter
+   LAYOUT: scene on top, story card and stepper below; on wide screens the card floats over the bottom left */
+:root{color-scheme:light dark;--card:#0b1b33;--line:#24436d;--ink:#eef5ff;--mute:#a7c0df;--cy:#2fd6ff;--yel:#ffc928;--red:#ff4d5e;--grn:#34d27f;--vio:#a98bff}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:#0a1628;color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.back{position:fixed;left:12px;bottom:12px;z-index:9;display:none;font:600 13px Inter,system-ui,sans-serif;color:#eef5ff;background:#0b1b33e6;border:1px solid #24436d;border-radius:999px;padding:8px 14px;text-decoration:none}
+.back:hover{border-color:#2fd6ff}
+html.solo .back{display:inline-block}
+</style><script>try{if(window.self===window.top)document.documentElement.classList.add('solo');else addEventListener('keydown',e=>{if(e.key==='Escape')parent.postMessage('bore-viewer:close',location.origin)})}catch(_){}</script></head><body>
+<a class="back" href="../index.html#projects">‹ Back to portfolio</a>
+<style>
+.app{position:relative;height:100svh;min-height:560px;display:grid;grid-template-rows:minmax(0,1fr) auto}
+#view{position:relative;overflow:hidden;background:linear-gradient(#9cc9ef,#dceefc 60%,#e9f2f8)}
+#view canvas{display:block;width:100%;height:100%;touch-action:none}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:#123;font-weight:700}
+.lbl{position:absolute;left:0;top:0;pointer-events:none;transform:translate(-50%,-120%);white-space:nowrap;font-size:13px;font-weight:700;color:#0b1b33;background:#ffffffee;border-radius:8px;padding:4px 9px;box-shadow:0 2px 8px #0003;transition:opacity .35s}
+.lbl::after{content:"";position:absolute;left:50%;bottom:-5px;margin-left:-5px;border:5px solid transparent;border-bottom:0;border-top-color:#ffffffee}
+.lbl small{display:block;font-weight:500;color:#40597a;font-size:11.5px}
+.lbl.hot{background:#0b1b33;color:#fff}.lbl.hot small{color:#9fd4ff}.lbl.hot::after{border-top-color:#0b1b33}
+.top{position:absolute;left:12px;right:12px;top:10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;pointer-events:none}
+.top h1{margin:0;font-size:clamp(18px,2.4vw,28px);line-height:1.1;color:#0b1b33;background:#ffffffd9;padding:8px 12px;border-radius:10px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;background:#ffffffd9;border-radius:10px;padding:8px 12px;font-size:12.5px;font-weight:600;color:#0b1b33;align-self:start}
+.legend i{display:inline-block;width:18px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.hint{position:absolute;right:12px;bottom:10px;font-size:12px;color:#20324d;background:#ffffffcc;border-radius:8px;padding:4px 8px}
+</style>
+<div class="app">
+<div id="view">
+ <div id="load">Loading the 3D scene…</div>
+ <div class="top"><h1>How the bore motor controller works</h1>
+  <div class="legend"><span><i style="background:var(--cy)"></i>Sensor signal</span><span><i style="background:var(--yel)"></i>Controller command</span><span><i style="background:var(--vio)"></i>Phone network</span><span><i style="background:#ff8a2a"></i>230 V control wire</span><span><i style="background:var(--red)"></i>Motor power</span><span><i style="background:#3aa0ff"></i>Water</span></div></div>
+ <div id="labels"></div>
+ <div class="hint">Drag to look around · pinch or scroll to zoom</div>
+</div>
+<style>
+.card{background:var(--card);border-top:1px solid var(--line);padding:12px max(2vw,12px) 14px;display:grid;gap:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:600 14px Inter,sans-serif;color:var(--ink);background:#10284a;border:1px solid var(--line);border-radius:999px;min-height:44px;padding:0 16px;cursor:pointer}
+button:hover{border-color:var(--cy)}button:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+button[aria-pressed=true]{background:#1a4a80;border-color:var(--cy)}
+#play{background:var(--cy);color:#04152b;border-color:var(--cy);min-width:104px}
+.nav button.ar{width:44px;padding:0;font-size:18px}
+.dots{display:flex;gap:5px;flex-wrap:wrap}.dots button{width:30px;min-height:30px;padding:0;font-size:12px}
+.story{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;align-items:start}
+.story h2{margin:0;font-size:clamp(19px,2.2vw,24px);line-height:1.2}
+.story p{margin:2px 0 0;max-width:78ch;color:#e3eefc}
+.story .tech{font-size:13px;color:var(--mute)}
+.checks{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.checks span{font-size:13px;font-weight:600;border-radius:999px;padding:3px 10px;background:#123a2a;color:#a8f5c9}
+.checks span.bad{background:#4a1520;color:#ffb3ba}
+.pills{display:flex;flex-direction:column;gap:6px}
+.pill{font-size:13px;font-weight:700;border-radius:999px;padding:5px 12px;border:1px solid var(--line);white-space:nowrap;color:var(--mute)}
+.pill.on{color:#04152b;background:var(--grn);border-color:var(--grn)}.pill.flt{color:#fff;background:#b3202e;border-color:var(--red)}
+.foot{font-size:12px;color:#7f9cc2}
+@media(min-width:1000px){.app{grid-template-rows:1fr}.card{position:absolute;right:14px;bottom:14px;width:min(760px,calc(100% - 28px));border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px #0006}.hint{bottom:auto;top:70px}}
+@media(max-width:640px){.story{grid-template-columns:1fr}.pills{flex-direction:row;flex-wrap:wrap}.legend{display:none}#view{min-height:52svh}.app{height:auto}}
+</style>
+<section class="card" aria-label="Walkthrough">
+ <div class="row">
+  <div class="row" role="group" aria-label="Choose a walkthrough">
+   <button data-mode="stages" aria-pressed="true">The 6 stages</button>
+   <button data-mode="a">Normal start</button>
+   <button data-mode="b">Well runs dry</button>
+  </div>
+  <div class="row nav"><button class="ar" id="prev" aria-label="Previous step">‹</button><button id="play">▶ Play</button><button class="ar" id="next" aria-label="Next step">›</button></div>
+  <div class="dots" id="dots"></div>
+ </div>
+ <div class="story" aria-live="polite">
+  <div><h2 id="t">Your borewell, with a smart controller</h2><p id="x">Press Play. Each step shows one thing happening, in order.</p><div id="ck" class="checks"></div><p id="tech" class="tech"></p></div>
+  <div class="pills"><span class="pill" id="pM">Motor: off</span><span class="pill" id="pW">Water: not flowing</span><span class="pill" id="pK">Relay K2: open</span></div>
+ </div>
+ <div class="foot">One phone plays both roles: operator (ON, OFF, STATUS, TIMER, missed call) and admin (numbers, PIN, limits, RESET). Messages and readings are examples, not test results. Flow and tank sensors are not on this board revision; the optional cloud app is not built.</div>
+</section>
+</div>
+<script src="../vendor/three/three.min.js"></script>
+<script src="../vendor/three/OrbitControls.js"></script>
+<script>
+{
+const V=new THREE.Vector3;const $=id=>document.getElementById(id);
+const view=$('view');
+const R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
+R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+view.prepend(R.domElement);$('load').remove();
+const scene=new THREE.Scene();scene.fog=new THREE.Fog(0xd6e8f7,60,130);
+const cam=new THREE.PerspectiveCamera(42,1,.1,300);
+const ctl=new THREE.OrbitControls(cam,R.domElement);ctl.enableDamping=true;ctl.maxPolarAngle=1.52;ctl.minDistance=1;ctl.maxDistance=60;
+scene.add(new THREE.HemisphereLight(0xdfefff,0x6b5a3e,.75));
+const sun=new THREE.DirectionalLight(0xfff3dc,1.25);sun.position.set(14,26,18);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-28,right:28,top:22,bottom:-14,far:80});sun.shadow.bias=-.0004;scene.add(sun);
+const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.7,metalness:0},o));
+const steel=M(0xc3ccd6,{metalness:.75,roughness:.32}),dark=M(0x1d222b,{roughness:.5}),white=M(0xf1f3f5,{roughness:.55});
+function add(g,m,x,y,z,p=scene){const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o}
+const B=(w,h,d)=>new THREE.BoxGeometry(w,h,d),C=(r1,r2,h,s=28,open=false,ts=0,tl=Math.PI*2)=>new THREE.CylinderGeometry(r1,r2,h,s,1,open,ts,tl);
+function tex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return t}
+
+scene.background=tex(4,256,(g,w,h)=>{const q=g.createLinearGradient(0,0,0,h);q.addColorStop(0,'#5d9fe0');q.addColorStop(.55,'#a9d1f3');q.addColorStop(1,'#e4f1fb');g.fillStyle=q;g.fillRect(0,0,w,h)});
+/* ground with a cut-away section at the front */
+const soilT=tex(64,512,(g,w,h)=>{const L=['#6d4f33','#5e432b','#7a6046','#4d3824','#6b5640','#3e2e1f'];let y=0,i=0;while(y<h){const t=40+((i*53)%60);g.fillStyle=L[i%6];g.fillRect(0,y,w,t);y+=t;i++}
+ for(let k=0;k<500;k++){g.fillStyle=`rgba(0,0,0,${Math.random()*.25})`;g.fillRect(Math.random()*w,Math.random()*h,2,2)}});
+soilT.wrapS=THREE.RepeatWrapping;soilT.repeat.set(10,1);
+const soil=M(0xffffff,{map:soilT,roughness:.95});
+const gtop=M(0x6f9a4f,{roughness:1}),SL=1.3,FZ=4.6;
+for(const [x0,x1,z0,z1] of [[-32,32,-28,FZ],[-32,-11-SL,FZ,6.4],[-11+SL,32,FZ,6.4]]){const g=add(B(x1-x0,10,z1-z0),[soil,soil,gtop,soil,soil,soil],(x0+x1)/2,-5,(z0+z1)/2);g.castShadow=false}
+const grassT=tex(256,256,(g)=>{g.fillStyle='#76a353';g.fillRect(0,0,256,256);for(let k=0;k<3000;k++){g.fillStyle=`hsl(${85+Math.random()*25},45%,${30+Math.random()*25}%)`;g.fillRect(Math.random()*256,Math.random()*256,1.5,4)}});
+grassT.wrapS=grassT.wrapT=THREE.RepeatWrapping;grassT.repeat.set(14,8);
+const gm=M(0xffffff,{map:grassT,roughness:1});for(const [x0,x1,z0,z1] of [[-32,32,-28,FZ],[-32,-11-SL,FZ,6.4],[-11+SL,32,FZ,6.4]]){const g=add(new THREE.PlaneGeometry(x1-x0,z1-z0),gm,(x0+x1)/2,.01,(z0+z1)/2);g.rotation.x=-Math.PI/2}
+// concrete pad + pump house wall
+add(B(13,.25,5),M(0xb9b4aa,{roughness:.9}),0,.12,-.2);
+const brickT=tex(256,256,(g)=>{g.fillStyle='#d7cfc0';g.fillRect(0,0,256,256);for(let r=0;r<16;r++)for(let c=0;c<5;c++){g.fillStyle=`hsl(18,${35+Math.random()*15}%,${52+Math.random()*10}%)`;g.fillRect(c*56+(r%2?28:0)-28+2,r*16+2,52,12)}});
+brickT.wrapS=brickT.wrapT=THREE.RepeatWrapping;brickT.repeat.set(3,2);
+add(B(12,5.2,.5),M(0xffffff,{map:brickT,roughness:.9}),0,2.85,-2.2);
+add(B(12.6,.3,1.6),M(0x8d939b),0,5.55,-1.6);
+
+/* borewell, cut open */
+const WX=-11,WZ=5.15,TOP=.5,BOT=-9.6;
+add(C(.62,.62,.4,32),M(0x9aa3ad,{roughness:.6}),WX,.25,WZ);
+const casing=add(C(.5,.5,TOP-BOT,40,true,Math.PI,Math.PI),M(0x36414d,{side:THREE.DoubleSide,roughness:.6,metalness:.3}),WX,(TOP+BOT)/2,WZ);casing.rotation.y=-Math.PI/2;
+const wmat=M(0x1f7fe6,{transparent:true,opacity:.9,roughness:.1,metalness:.1,emissive:0x0a3a80,emissiveIntensity:.5});
+const well=add(C(.48,.48,1,40,false,Math.PI,Math.PI),wmat,WX,0,WZ);well.rotation.y=-Math.PI/2;
+let wellTop=-3.6;function setWell(y){wellTop=y;const h=y-BOT;well.scale.y=h;well.position.y=BOT+h/2}setWell(-3.6);
+const pump=new THREE.Group();pump.position.set(WX,-8.2,WZ-.05);scene.add(pump);
+add(C(.3,.3,2.2,32),steel,0,0,0,pump);add(C(.31,.31,.12,32),M(0x39424e),0,.35,0,pump);
+for(let k=0;k<8;k++){const r=add(B(.03,.5,.62),M(0x55606c,{metalness:.6}),0,.75,0,pump);r.rotation.y=k*Math.PI/8;r.userData.fin=1}
+const ring=add(new THREE.TorusGeometry(.6,.05,12,48),M(0xff3344,{emissive:0xff2233,emissiveIntensity:1.4}),0,0,0,pump);ring.rotation.x=Math.PI/2;ring.visible=false;
+// float switch
+const flt=add(new THREE.CapsuleGeometry(.09,.22,6,12),M(0xffc928,{emissive:0x664400}),WX+.28,-4.8,WZ-.05);
+// rising main + pipe to tank
+const TX=-17,TZ=-5;
+const pipePts=[[WX,-7.3,WZ-.05],[WX,.8,WZ-.05],[WX,1.1,WZ-.3],[WX,1.1,TZ+.3],[WX-.3,1.1,TZ],[TX+1.6,1.1,TZ],[TX+1.9,1.4,TZ],[TX+1.9,8.6,TZ],[TX+1.6,8.9,TZ],[TX+.8,8.9,TZ]].map(p=>new THREE.Vector3(...p));
+function dens(P){const o=[];for(let k=0;k<P.length-1;k++){const a=P[k],b=P[k+1],n=Math.max(1,Math.ceil(a.distanceTo(b)/.6));for(let j=0;j<n;j++)o.push(a.clone().lerp(b,j/n))}o.push(P[P.length-1]);return o}
+const pipeC=new THREE.CatmullRomCurve3(dens(pipePts),false,'centripetal');
+add(new THREE.TubeGeometry(pipeC,260,.1,12),M(0x9aa3ad,{metalness:.6,roughness:.35}),0,0,0);
+// tank on stand
+for(const [dx,dz] of [[-1.3,-1.3],[1.3,-1.3],[-1.3,1.3],[1.3,1.3]])add(B(.18,6.6,.18),M(0x6b7480,{metalness:.5}),TX+dx,3.3,TZ+dz);
+add(B(3,.15,3),M(0x6b7480,{metalness:.5}),TX,6.65,TZ);
+add(C(1.55,1.55,2.4,40),M(0x2b2f36,{roughness:.6}),TX,7.95,TZ);
+const tw=add(C(1.5,1.5,1,40),M(0x3aa0ff,{transparent:true,opacity:.0}),TX,7,TZ);
+let tank=.35;
+// water droplets in pipe
+const drops=[];const dg=new THREE.SphereGeometry(.07,10,8),dm=M(0x5cc2ff,{emissive:0x1a78ff,emissiveIntensity:.7});
+for(let k=0;k<70;k++){const d=new THREE.Mesh(dg,dm);d.userData.t=k/70;d.visible=false;scene.add(d);drops.push(d)}
+
+const PARTS=[["ecap","C1",-17.5,-30.2,5.0,11,"10uF"],["disc","C2",-16.2,-15.2,"z"],["ecap","C3",3.0,2.8,10.0,16,"1000uF 16V"],["ecap","C4",15.0,2.8,8.0,12,"470uF 16V"],["disc","C5",21.0,9.8,"x"],["ecap","C6",-27.0,4.8,5.0,11,"10uF"],["ecap","C7",-15.0,19.8,5.0,11,"22uF"],["disc","C8",-11.0,9.8,"z"],["disc","C9",-12.5,-26.2,"z"],["diode","D2",43.0,14.8,"x"],["term","J1",-48.2,9.8,2,"-x"],["term","J2",-48.2,-27.2,2,"-x"],["term","J3",-48.2,-11.2,2,"-x"],["term","J4",18.0,36.8,3,"+z"],["hdr","J5",-35.0,-32.2,3],["hdr","J6",-35.0,-15.2,3],["hdr","J7",-5.0,29.8,5],["hdr","J8",-38.0,9.8,2],["hdr","J9",-31.0,19.8,2],["hdr","J10",47.0,-25.2,6],["led","LED1",49.0,-13.2,"g"],["led","LED2",49.0,-6.6,"r"],["to92","Q2",11.0,13.8,"BC337-40"],["to92","Q3",31.0,15.8,"BC337-40"],["res","R1",-27.5,-26.2,"z","10k"],["res","R2",-23.5,-26.2,"z","10k"],["res","R3",-26.0,-13.2,"z","10k"],["res","R4",-21.5,-13.2,"z","1k"],["res","R5",45.0,3.8,"z","1k"],["res","R6",41.0,3.8,"z","10k"],["res","R7",11.0,21.8,"x","1k"],["res","R8",33.0,-10.2,"z","330"],["res","R9",37.0,-10.2,"z","330"],["res","R10",-11.0,-2.2,"z","10k"],["res","R11",29.0,-20.2,"z","10k"],["relay","RLY1",37.75,27.75],["sw","SW1",34.0,-34.2],["sw","SW2",-19.0,-2.2],["esp","U1",0.0,-29.3],["sot223","U2",-19.0,9.8]];
+/* ===== real hardware, in millimetres, from BOM + pick-and-place ===== */
+const MM=1/62;
+function sticker(w,h,draw,px=8){const t=tex(Math.round(w*px),Math.round(h*px),draw);return new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshStandardMaterial({map:t,roughness:.6}))}
+function txt(g,s,x,y,size,col='#fff',w=700,al='center'){g.fillStyle=col;g.font=`${w} ${size}px Inter,Arial,sans-serif`;g.textAlign=al;g.textBaseline='middle';g.fillText(s,x,y)}
+const mat={mask:M(0x3d4a2c,{roughness:.45}),fr4:M(0xb9a36a),gold:M(0xd8b25a,{metalness:.9,roughness:.3}),tin:M(0xcfd3d8,{metalness:.9,roughness:.25}),
+ blk:M(0x1b1d21,{roughness:.55}),term:M(0x2f9a55,{roughness:.5}),beige:M(0xd8c08e,{roughness:.6}),disc:M(0xd9822b,{roughness:.5}),
+ relay:M(0x2a63d4,{roughness:.35}),navy:M(0x1a2340,{roughness:.4}),can:M(0xd4d8dd,{metalness:.85,roughness:.28}),bluepcb:M(0x1f4fb5,{roughness:.45}),redpcb:M(0xb3262b,{roughness:.45}),
+ abs:M(0xdcdedb,{roughness:.55}),plate:M(0xe58a2a,{roughness:.6}),din:M(0xc9ced4,{metalness:.8,roughness:.3}),mcb:M(0xf3f3f1,{roughness:.45}),dgrey:M(0x2e3236,{roughness:.5}),lgrey:M(0xbfc4c9,{roughness:.5})};
+function bx(p,m,w,h,d,x,y,z){return add(B(w,h,d),m,x,y,z,p)}
+function cy(p,m,r,h,x,y,z,axis='y'){const o=add(C(r,r,h,20),m,x,y,z,p);if(axis==='x')o.rotation.z=Math.PI/2;if(axis==='z')o.rotation.x=Math.PI/2;return o}
+const BAND={'0':'#111','1':'#7a3e12','2':'#d22','3':'#f70','4':'#ee0','5':'#1a1','6':'#14c','7':'#82b','8':'#888','9':'#fff'};
+function bands(v){const n=v==='10k'?[1,0,3]:v==='1k'?[1,0,2]:[3,3,1];return n.map(String)}
+
+/* ---- the controller PCB (110 x 85 mm), laid out in its own X-Z plane, Y up ---- */
+function buildPCB(){
+ const g=new THREE.Group(),A={};
+ const bt=tex(1100,850,(c,w,h)=>{c.fillStyle='#4a5634';c.fillRect(0,0,w,h);
+  const px=(x,y)=>[(x-275)/13.18*10,(y-180)/13.18*10];
+  c.fillStyle='#2f4a32';const k=px(682,183),k2=px(1318,263);c.fillRect(k[0],0,k2[0]-k[0],k2[1]);
+  c.strokeStyle='#3c4a2a';c.lineWidth=5;for(let i=0;i<60;i++){c.beginPath();const a=px(300+Math.random()*1400,200+Math.random()*1050);c.moveTo(...a);c.lineTo(a[0]+(Math.random()-.5)*300,a[1]);c.lineTo(a[0]+(Math.random()-.5)*300,a[1]+(Math.random()-.5)*300);c.stroke()}
+  for(const [x,y] of [[323,231],[1675,231],[323,1251],[1675,1251]]){const q=px(x,y);c.fillStyle='#c9a24a';c.beginPath();c.arc(q[0],q[1],24,0,7);c.fill();c.fillStyle='#050505';c.beginPath();c.arc(q[0],q[1],16,0,7);c.fill()}
+  const L=[['J5',536,243],['+3V3',482,277],['VOLT_A',475,311],['GND',487,344],['CT1',460,377],['J2',361,276],['J6',536,468],['+3V3',482,502],['K1_FB',478,536],['GND',487,569],['LEVEL',470,592],['J3',361,488],['J1',361,766],['12V IN',336,967],['J8',496,816],['J9',589,948],['R1',635,290],['R2',688,290],['C1',767,264],['C9',834,324],['R3',655,462],['R4',714,462],['C2',785,470],['U1',999,551],['SW2',748,650],['R10',853,608],['C6',641,741],['U2',748,789],['C8',853,801],['C7',801,940],['C3',1040,691],['C4',1198,707],['C5',1278,834],['Q2',1145,863],['Q3',1410,889],['D2',1570,899],['K',1502,905],['RLY1',1516,989],['R7',1145,993],['J7',933,1031],['+5V',990,1065],['GND',990,1099],['RXD',990,1132],['TXD',988,1166],['PWRKEY',1006,1199],['J4',1238,1134],['SW1',1450,227],['R11',1383,370],['J10',1622,286],['GND',1680,320],['IO0',1677,353],['EN',1673,387],['TXD0',1683,421],['RXD0',1684,454],['+3V3',1684,488],['R8',1437,502],['R9',1490,502],['LED1',1582,563],['LED2',1582,650],['R6',1543,688],['R5',1596,688]];
+  for(const [s,x,y] of L){const q=px(x,y);txt(c,s,q[0],q[1],s.length>3?13:15,'#f2f2ea',700)}
+  const a=px(655,1282),b=px(988,1282);txt(c,'BORE MOTOR CTRL   REV 0.1   2026-10-12',a[0],a[1],15,'#f2f2ea',700);txt(c,'K2 OUT: SEE PANEL',b[0],b[1],15,'#f2f2ea',700)});
+ const sh=rr(110,85,3);const board=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:1.6,bevelEnabled:false}),[mat.mask,mat.fr4]);board.rotation.x=Math.PI/2;board.position.y=0;board.castShadow=board.receiveShadow=true;g.add(board);
+ const top=new THREE.Mesh(new THREE.ShapeGeometry(sh),new THREE.MeshStandardMaterial({map:bt,roughness:.42}));top.rotation.x=-Math.PI/2;top.position.y=.02;g.add(top);
+ {const uv=top.geometry.attributes.uv,pos=top.geometry.attributes.position;for(let k=0;k<uv.count;k++)uv.setXY(k,(pos.getX(k)+55)/110,(pos.getY(k)+42.5)/85)}
+ for(const p of PARTS){const [t,ref,x,z]=p;let o;
+  if(t==='esp'){o=new THREE.Group();o.position.set(x,0,z);g.add(o);
+   bx(o,mat.navy,18,.8,25.5,0,.4,0);
+   const at=sticker(18,6.4,(c,w,h)=>{c.fillStyle='#1a2340';c.fillRect(0,0,w,h);c.strokeStyle='#d8b25a';c.lineWidth=5;c.beginPath();let X=14,Y=h-10;c.moveTo(X,Y);c.lineTo(X,12);for(let k=0;k<5;k++){X+=12;c.lineTo(X,12);c.lineTo(X,h-24);X+=12;c.lineTo(X,h-24);c.lineTo(X,12)}c.stroke()},10);
+   at.rotation.x=-Math.PI/2;at.position.set(0,.81,-9.55);o.add(at);
+   const can=bx(o,mat.can,16.6,2.3,17.6,0,1.95,3.4);
+   const lab=sticker(15.6,16.6,(c,w,h)=>{c.fillStyle='#d9dde1';c.fillRect(0,0,w,h);txt(c,'ESP32-WROOM-32E',w/2,30,15,'#1b1d21',800);txt(c,'Wi-Fi · Bluetooth',w/2,52,11,'#30343a',600);txt(c,'N4 · 4 MB flash',w/2,70,11,'#30343a',600);
+    c.fillStyle='#1b1d21';for(let i=0;i<9;i++)for(let j=0;j<9;j++)if((i*7+j*3+i*j)%3)c.fillRect(w/2-27+i*6,h-70+j*6,6,6)},10);
+   lab.rotation.x=-Math.PI/2;lab.position.set(0,3.11,3.4);o.add(lab);
+   for(let k=0;k<14;k++){bx(o,mat.gold,.9,.85,.9,-9,.4,-4.9+1.27*k);bx(o,mat.gold,.9,.85,.9,9,.4,-4.9+1.27*k)}
+   for(let k=0;k<10;k++)bx(o,mat.gold,.9,.85,.9,-5.7+1.27*k,.4,12.8);
+   A.esp=new THREE.Vector3(x,3.2,z+3.4);}
+  else if(t==='relay'){o=bx(g,mat.relay,19.2,15.3,15.6,x,7.65,z);
+   const s=sticker(19.2,15.6,(c,w,h)=>{c.fillStyle='#2a63d4';c.fillRect(0,0,w,h);txt(c,'SRD-12VDC-SL-C',w/2,38,17,'#fff',800);txt(c,'10A 250VAC   10A 125VAC',w/2,70,10,'#e8f0ff',600);txt(c,'10A 30VDC   10A 28VDC',w/2,90,10,'#e8f0ff',600);txt(c,'K2',w/2,128,18,'#fff',800)},8);
+   s.rotation.x=-Math.PI/2;s.position.set(x,15.31,z);g.add(s);A.relay=new THREE.Vector3(x,15.4,z);A.relayMesh=o}
+  else if(t==='ecap'){const [, , , ,d,h]=p;o=cy(g,mat.blk,d/2,h,x,h/2+.3,z);cy(g,mat.tin,d/2-.25,.15,x,h+.35,z);
+   const st=add(C(d/2+.02,d/2+.02,h-.6,20,true,-.5,1),M(0x8c9096),x,h/2+.3,z,g);}
+  else if(t==='disc'){o=cy(g,mat.disc,2.5,1.6,x,4.5,z,p[4]==='z'?'x':'z');for(const s of [-1.25,1.25])bx(g,mat.tin,.5,2.4,.5,x+(p[4]==='x'?s*2:0),1.4,z+(p[4]==='z'?s*2:0))}
+  else if(t==='res'){const ax=p[4];o=cy(g,mat.beige,1.25,6.3,x,1.6,z,ax);const b=bands(p[5]).concat(['gold']);
+   b.forEach((c,k)=>{const off=-2+k*1.25+(k===3?.5:0);const r=cy(g,M(c==='gold'?0xc8a040:new THREE.Color(BAND[c]).getHex(),{metalness:c==='gold'?.8:0}),1.3,.45,x+(ax==='x'?off:0),1.6,z+(ax==='z'?off:0),ax)});
+   const ld=cy(g,mat.tin,.3,10.2,x,1.6,z,ax)}
+  else if(t==='diode'){o=cy(g,mat.blk,1.35,5.2,x,1.8,z,'x');cy(g,mat.tin,1.38,.7,x-1.8,1.8,z,'x');cy(g,mat.tin,.4,10.2,x,1.8,z,'x')}
+  else if(t==='term'){const n=p[4],face=p[5],W=n*5.08;const sx=face==='-x'?9.8:W,sz=face==='-x'?W:9.8;o=bx(g,mat.term,sx,10,sz,x,5,z);
+   for(let k=0;k<n;k++){const off=-W/2+2.54+k*5.08;const px_=face==='-x'?x+1:x+off,pz=face==='-x'?z+off:z-1;
+    const s=cy(g,mat.tin,1.6,.6,px_,10.1,pz);bx(g,mat.blk,face==='-x'?.5:2.6,.4,face==='-x'?2.6:.5,px_,10.45,pz);
+    if(face==='-x')bx(g,mat.blk,.4,3.4,3.4,x-4.95,4.2,pz);else bx(g,mat.blk,3.4,3.4,.4,px_,4.2,z+4.95)}
+   A[ref]=new THREE.Vector3(face==='-x'?x-5:x,5,face==='-x'?z:z+5)}
+  else if(t==='hdr'){const n=p[4];o=bx(g,mat.blk,2.5,2.5,n*2.54,x,1.25,z);for(let k=0;k<n;k++)bx(g,mat.gold,.64,6,.64,x,4.5,z-(n-1)*1.27+k*2.54);A[ref]=new THREE.Vector3(x,8,z)}
+  else if(t==='led'){const gm=p[4]==='g';const lm=new THREE.MeshStandardMaterial({color:gm?0x29d36a:0xff2a3a,transparent:true,opacity:.85,roughness:.15,emissive:0x000000});
+   o=cy(g,lm,2.5,5,x,3.6,z);const dm=add(new THREE.SphereGeometry(2.5,16,10,0,Math.PI*2,0,Math.PI/2),lm,x,6.1,z,g);cy(g,lm,2.9,1,x,1.1,z);
+   if(gm)A.ledG=lm;else A.ledR=lm}
+  else if(t==='to92'){o=add(C(2.3,2.3,4.6,20,false,Math.PI/2,Math.PI),mat.blk,x,5.6,z,g);const f=bx(g,mat.blk,4.6,4.6,.05,x,5.6,z);for(const s of [-1.27,0,1.27])bx(g,mat.tin,.4,3.4,.4,x+s,1.7,z)}
+  else if(t==='sw'){o=bx(g,mat.blk,6,3.4,6,x,1.7,z);bx(g,mat.tin,6.1,.3,6.1,x,3.5,z);cy(g,mat.blk,1.75,1.8,x,4.3,z)}
+  else if(t==='sot223'){o=bx(g,mat.blk,3.5,1.6,6.5,x,.8,z);bx(g,mat.tin,3,.2,1.8,x,.1,z-4.1);for(const s of [-2.3,0,2.3])bx(g,mat.tin,.7,.2,1.6,x+s/2.3*1.6*0+0,.1,z+4.1).position.x=x+s*.0+s}
+ }
+ return {g,A}}
+
+/* ---- LM2596 buck module (BOM BUCK1) ---- */
+function buildBuck(){const g=new THREE.Group();bx(g,mat.bluepcb,43,1.6,21,0,.8,0);
+ const ind=cy(g,M(0x222326),6,7,-6,5.1,2);cy(g,M(0xb46a2c,{metalness:.6,roughness:.4}),4.8,.3,-6,8.7,2);
+ bx(g,mat.blk,10,4.4,9,8,3.8,3);bx(g,mat.tin,7,.3,3,8,1.75,-2.5);
+ for(const [cx,cz] of [[-16,-5],[17,-5]]){cy(g,mat.blk,4,10.5,cx,6.85,cz);cy(g,mat.tin,3.75,.15,cx,12.15,cz)}
+ bx(g,M(0x2a63d4),9.5,10,4.4,4,6.6,-6.5);cy(g,M(0xc8a040,{metalness:.8}),1.1,.8,8.5,8,-6.5,'x');
+ const s=sticker(43,21,(c,w,h)=>{c.fillStyle='#1f4fb5';c.fillRect(0,0,w,h);txt(c,'IN+',22,22,13);txt(c,'IN-',22,h-22,13);txt(c,'OUT+',w-28,22,13);txt(c,'OUT-',w-28,h-22,13);txt(c,'LM2596  12V → 5V',w/2,h-12,11,'#cfe0ff',600)},8);s.rotation.x=-Math.PI/2;s.position.y=1.62;g.add(s);
+ return g}
+/* ---- SIM800L V2.0 5 V board (BOM MOD1) ---- */
+function buildModem(){const g=new THREE.Group();bx(g,mat.redpcb,40,1.6,26,0,.8,0);
+ const m=new THREE.Group();m.position.set(-3,1.6,-1);g.add(m);bx(m,M(0x1f7a3a),15.8,1,17.8,0,.5,0);bx(m,mat.can,13.6,1.6,15.6,0,1.8,0);
+ const l=sticker(13.6,15.6,(c,w,h)=>{c.fillStyle='#d4d8dd';c.fillRect(0,0,w,h);txt(c,'SIM800L',w/2,h/2-10,18,'#1b1d21',800);txt(c,'GSM / GPRS · 2G',w/2,h/2+14,10,'#30343a',600)},10);l.rotation.x=-Math.PI/2;l.position.y=2.62;m.add(l);
+ bx(g,mat.blk,2.5,2.5,15.24,17.5,2.85,0);for(let k=0;k<6;k++)bx(g,mat.gold,.64,6,.64,17.5,4.5,-6.35+k*2.54);
+ cy(g,mat.tin,1.2,1.2,12,2.2,-10);// u.FL socket
+ const s=sticker(40,26,(c,w,h)=>{c.fillStyle='#b3262b';c.fillRect(0,0,w,h);txt(c,'SIM800L V2.0 · 5V',w/2-30,h-16,11,'#fff',700);['5V','GND','VDD','TXD','RXD','RST'].forEach((t,k)=>txt(c,t,w-44,40+k*20.3,10,'#fff',700))},8);s.rotation.x=-Math.PI/2;s.position.y=1.62;g.add(s);
+ return g}
+
+/* ---- controller enclosure ENC1 on the wall ---- */
+const Q=new THREE.Group();Q.position.set(3.2,3.05,-1.95);Q.scale.setScalar(MM);scene.add(Q);
+const QW=170,QH=190,QD=90;
+bx(Q,mat.abs,QW,QH,4,0,0,2);for(const [w,h,x,y] of [[QW,4,0,QH/2-2],[QW,4,0,-QH/2+2],[4,QH,QW/2-2,0],[4,QH,-QW/2+2,0]])bx(Q,mat.abs,w,h,QD,x,y,QD/2);
+const lid=new THREE.Group();lid.position.set(QW/2,0,QD);Q.add(lid);bx(lid,M(0xcfe3ef,{transparent:true,opacity:.18,roughness:.05}),QW,QH,3,-QW/2,0,1.5);lid.rotation.y=1.95;
+bx(Q,mat.plate,QW-16,QH-16,2,0,0,5);
+const {g:pcbG,A:PA}=buildPCB();pcbG.rotation.x=Math.PI/2;const BX=0,BY=22,BZ=18;pcbG.position.set(BX,BY,BZ);Q.add(pcbG);
+for(const [x,z] of [[-51.5,-38.5],[51.5,-38.5],[-51.5,38.5],[51.5,38.5]])cy(Q,mat.tin,2.5,12,BX+x,BY-z,12,'z');
+const b2q=v=>new THREE.Vector3(BX+v.x,BY-v.z,BZ+v.y);
+const buck=buildBuck();buck.rotation.x=Math.PI/2;buck.position.set(-42,-58,16);Q.add(buck);
+const mw=new THREE.Group();mw.position.set(42,-58,16);mw.rotation.z=Math.PI/2;Q.add(mw);const modemG=buildModem();modemG.rotation.x=Math.PI/2;mw.add(modemG);
+for(const v of [[-42,-58],[42,-58]])for(const [x,z] of [[-12,-6],[12,6]])cy(Q,mat.tin,2,10,v[0]+x,v[1]-z,11,'z');
+const relay=PA.relayMesh;const ledG={material:{emissive:{setHex:h=>PA.ledG.emissive.setHex(h)}}},ledR={material:{emissive:{setHex:h=>PA.ledR.emissive.setHex(h)}}};
+// jumper wires J7 -> modem, J8/J9 -> buck
+function wire(a,b,col,r=.8,lift=14){const c=new THREE.CatmullRomCurve3([a,a.clone().add(new THREE.Vector3(0,0,lift)),b.clone().add(new THREE.Vector3(0,0,lift)),b]);return add(new THREE.TubeGeometry(c,40,r,6),M(col,{roughness:.5}),0,0,0,Q)}
+const j7=b2q(PA.J7);['#e53935','#222','#fdd835','#43a047','#1e88e5'].forEach((c,k)=>wire(j7.clone().add(new THREE.Vector3(0,5.08-k*2.54,0)),new THREE.Vector3(42+6.35-k*2.54,-58+17.5,23),new THREE.Color(c).getHex(),.8,10));
+const j8=b2q(PA.J8),j9=b2q(PA.J9);wire(j8,new THREE.Vector3(-42-19,-58+7,19),0xe53935,1,10);wire(j8.clone().add(new THREE.Vector3(0,-2.54,0)),new THREE.Vector3(-42-19,-58-7,19),0x222222,1,10);
+wire(j9,new THREE.Vector3(-42+19,-58+7,19),0xff7043,1,12);wire(j9.clone().add(new THREE.Vector3(0,-2.54,0)),new THREE.Vector3(-42+19,-58-7,19),0x222222,1,12);
+// antenna ANT1 on top through an SMA bulkhead, plus u.FL pigtail
+cy(Q,mat.can,5,8,55,QH/2+4,40);const antG=new THREE.Group();antG.position.set(55,QH/2+8,40);Q.add(antG);cy(antG,mat.blk,4.5,10,0,5,0);cy(antG,mat.blk,3.2,105,0,62,0);cy(antG,mat.blk,2.6,6,0,117,0);
+add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(32,-46,19),new THREE.Vector3(QW/2-10,-40,22),new THREE.Vector3(QW/2-10,QH/2-20,22),new THREE.Vector3(55,QH/2-6,30)]),40,1,6),mat.blk,0,0,0,Q);
+// cable glands
+for(let k=0;k<4;k++)cy(Q,mat.blk,9,14,-60+k*40,-QH/2-6,45);
+const QA={esp:b2q(PA.esp),rel:b2q(PA.relay),mod:new THREE.Vector3(39,-60,22),ant:new THREE.Vector3(55,QH/2+122,40),J2:b2q(PA.J2),J3:b2q(PA.J3),J4:b2q(PA.J4),J5:b2q(PA.J5),J6:b2q(PA.J6),J7:j7,gl:k=>new THREE.Vector3(-60+k*40,-QH/2-12,45)};
+
+/* ---- starter panel (BOM_Panel / offboard BOM) ---- */
+const P=new THREE.Group();P.position.set(-2.95,3.0,-1.95);P.scale.setScalar(MM);scene.add(P);
+const PW=330,PH=270,PD=150,pm=M(0xe9ebec,{roughness:.4,metalness:.2});
+bx(P,pm,PW,PH,3,0,0,1.5);for(const [w,h,x,y] of [[PW,3,0,PH/2-1.5],[PW,3,0,-PH/2+1.5],[3,PH,PW/2-1.5,0],[3,PH,-PW/2+1.5,0]])bx(P,pm,w,h,PD,x,y,PD/2);
+const door=new THREE.Group();door.position.set(-PW/2,0,PD);P.add(door);bx(door,pm,PW,PH,3,PW/2,0,1.5);door.rotation.y=-1.95;
+const dl=sticker(120,40,(c,w,h)=>{c.fillStyle='#ffd400';c.fillRect(0,0,w,h);txt(c,'DANGER  415 V',w/2,h/2,60,'#111',900)},4);dl.position.set(PW/2,60,3.2);door.add(dl);
+bx(P,M(0xf1f2f2),PW-14,PH-14,2,0,0,4);
+for(const y of [70,-30])bx(P,mat.din,PW-30,35,7,0,y,8.5);
+function dinDev(x,y,w,h,col,front){const o=new THREE.Group();o.position.set(x,y,12);P.add(o);bx(o,col,w,h,46,0,0,23);bx(o,col,w,h*.5,22,0,0,57);
+ for(const s of [-1,1])for(let k=0;k<Math.max(1,Math.round(w/18));k++)cy(o,mat.tin,2.6,1.5,-w/2+9+k*18,s*(h/2-7),46.8,'z');
+ if(front){const st=sticker(w-2,h*.5-2,front,6);st.position.set(0,0,68.1);o.add(st)}return o}
+const mcb=(poles,label,rating)=>(c,w,h)=>{c.fillStyle='#f3f3f1';c.fillRect(0,0,w,h);for(let k=0;k<poles;k++){c.fillStyle='#3a3f45';c.fillRect(k*w/poles+w/poles/2-14,h/2-30,28,60);c.fillStyle='#e0e0e0';c.fillRect(k*w/poles+w/poles/2-10,h/2-26,20,22)}txt(c,label,w/2,14,13,'#111',800);txt(c,rating,w/2,h-12,13,'#333',700)};
+const dv={};let xx=-PW/2+28;
+for(const [n,w,h,col,front] of [['Q1',54,85,mat.mcb,mcb(3,'Q1','C10')],['SPD1',72,90,mat.lgrey,(c,w,h)=>{c.fillStyle='#bfc4c9';c.fillRect(0,0,w,h);for(let k=0;k<4;k++){c.fillStyle='#8a9096';c.fillRect(k*w/4+4,10,w/4-8,h-20);c.fillStyle='#3ad16a';c.fillRect(k*w/4+w/8-8,22,16,10)}txt(c,'SPD1  Type 2',w/2,h-14,12,'#111',800)}],
+ ['F1',36,85,mat.mcb,mcb(2,'F1','C2')],['PSU1',52.5,90,M(0xd5d8db),(c,w,h)=>{c.fillStyle='#d5d8db';c.fillRect(0,0,w,h);txt(c,'PSU1',w/2,16,13,'#111',800);txt(c,'12V 2.5A',w/2,36,11,'#333',700);txt(c,'30 W DIN',w/2,52,11,'#333',700);c.fillStyle='#3ad16a';c.beginPath();c.arc(w/2-12,h-18,5,0,7);c.fill();c.fillStyle='#777';c.beginPath();c.arc(w/2+12,h-18,6,0,7);c.fill()}],
+ ['PM1',36,90,mat.lgrey,(c,w,h)=>{c.fillStyle='#c7ccd1';c.fillRect(0,0,w,h);txt(c,'PM1',w/2,14,12,'#111',800);[['#3ad16a',30],['#ffb400',46]].forEach(([cc,y])=>{c.fillStyle=cc;c.beginPath();c.arc(w/2,y,5,0,7);c.fill()});for(let k=0;k<2;k++){c.fillStyle='#2a63d4';c.beginPath();c.arc(w/2,h-38+k*22,7,0,7);c.fill()}}]]){
+ dv[n]=dinDev(xx+w/2,70,w,h,col,front);xx+=w+8}
+// contactor K1 + overload F2 bolted underneath
+const k1g=new THREE.Group();k1g.position.set(-95,-20,12);P.add(k1g);bx(k1g,mat.dgrey,45,77,60,0,0,30);bx(k1g,mat.dgrey,45,50,26,0,0,73);
+const k1p=bx(k1g,M(0xd9dde2),14,18,6,0,0,88);const k1flag=bx(k1g,M(0x2a2a2a,{emissive:0}),8,4,1,0,-14,86.6);
+const kl=sticker(40,14,(c,w,h)=>{c.fillStyle='#2e3236';c.fillRect(0,0,w,h);txt(c,'K1  9 A  230V coil',w/2,h/2,13,'#fff',700)},6);kl.position.set(0,26,86.2);k1g.add(kl);
+for(const s of [-1,1])for(let k=0;k<3;k++)cy(k1g,mat.tin,3,2,-15+k*15,s*33,60.5,'z');
+const f2g=new THREE.Group();f2g.position.set(-95,-90,12);P.add(f2g);bx(f2g,mat.dgrey,45,60,70,0,0,35);cy(f2g,M(0x2a63d4),7,3,-8,6,71.5,'z');cy(f2g,M(0xd2232a),3.5,4,10,12,72,'z');cy(f2g,M(0x2a63d4),4,4,10,-4,72,'z');
+const fl=sticker(40,12,(c,w,h)=>{c.fillStyle='#2e3236';c.fillRect(0,0,w,h);txt(c,'F2  overload 4–6 A',w/2,h/2,12,'#fff',700)},6);fl.position.set(0,-20,70.1);f2g.add(fl);
+// ZMPT101B and OPT1 sensor modules on standoffs
+function zmpt(){const g=new THREE.Group();bx(g,mat.bluepcb,49,1.6,19,0,.8,0);bx(g,M(0x1b4fa0),17,15,14,-8,9,0);const l=sticker(17,14,(c,w,h)=>{c.fillStyle='#1b4fa0';c.fillRect(0,0,w,h);txt(c,'ZMPT101B',w/2,h/2,13)},8);l.rotation.x=-Math.PI/2;l.position.set(-8,16.6,0);g.add(l);
+ bx(g,M(0x2a63d4),7,5,7,9,4,-5);bx(g,mat.blk,5,1.5,4,9,2.3,4);bx(g,M(0x2a63d4),7,8,10,20,4.8,0);return g}
+function opto(){const g=new THREE.Group();bx(g,mat.bluepcb,34,1.6,20,0,.8,0);for(let k=0;k<2;k++)bx(g,M(0xf2f2f2),6,3.5,7,-4+k*9,2.5,0);bx(g,mat.term,8,9,10,-13,5,0);bx(g,mat.blk,2.5,2.5,7.6,14,2.5,0);cy(g,M(0xff2a3a),1.5,2,6,2.5,6);return g}
+const zm=zmpt();zm.rotation.x=Math.PI/2;zm.position.set(0,-40,28);P.add(zm);const op=opto();op.rotation.x=Math.PI/2;op.position.set(65,-40,28);P.add(op);
+for(let k=0;k<12;k++)bx(P,k===11?M(0x2f9a55):M(0x9aa0a6),6,40,40,0+k*8+20-20,-105,25);
+const P2=new THREE.Group();P2.position.set(0,0,0);// DIN terminal strip done above
+for(let k=0;k<4;k++)cy(P,mat.blk,10,16,-110+k*60,-PH/2-8,70);
+/* LOCAL / OFF / REMOTE selector SA1 in its own box beside the panel */
+const S=new THREE.Group();S.position.set(.75,2.55,-1.95);S.scale.setScalar(MM);scene.add(S);
+bx(S,M(0xd6d9dc),70,90,70,0,0,35);const sp=sticker(64,22,(c,w,h)=>{c.fillStyle='#111';c.fillRect(0,0,w,h);txt(c,'LOCAL   OFF   REMOTE',w/2,h/2,24,'#fff',800)},6);sp.position.set(0,28,70.2);S.add(sp);
+cy(S,M(0x111111),14,6,0,-6,73,'z');const knob=bx(S,M(0x1b1d21),6,30,10,0,-6,80);knob.rotation.z=-.7;
+const sl=sticker(40,12,(c,w,h)=>{c.fillStyle='#d6d9dc';c.fillRect(0,0,w,h);txt(c,'SA1',w/2,h/2,40,'#111',800)},4);sl.position.set(0,-35,70.2);S.add(sl);
+P.userData.k1=k1p;P.userData.k1lamp=k1flag;P.userData.knob=knob;P.userData.k1z=[88,80];
+const PAa={k1:new THREE.Vector3(-95,-20,90),k1coil:new THREE.Vector3(-110,-55,62),zm:new THREE.Vector3(0,-40,45),op:new THREE.Vector3(65,-40,40),gl:k=>new THREE.Vector3(-110+k*60,-PH/2-14,70)};
+const dpos={K1:PAa.k1,SA1:new THREE.Vector3(0,0,0)};
+/* cables (static) */
+function cable(pts,col,r=.05){return add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p=>p.isVector3?p:new THREE.Vector3(...p)),false,'centripetal',.2),120,r,8),M(col,{roughness:.6}),0,0,0)}
+const wp=(g,v)=>g.localToWorld(v.clone());
+P.updateMatrixWorld();Q.updateMatrixWorld();S.updateMatrixWorld();
+const k1=wp(P,PAa.k1),pbase=wp(P,PAa.gl(0)),qbase=wp(Q,QA.gl(1)),qleft=wp(Q,QA.gl(0));
+const motorPts=[[pbase.x,pbase.y,pbase.z],[pbase.x,.35,pbase.z+.7],[pbase.x,.3,2.2],[WX+1.4,.3,WZ-.6],[WX+.45,.35,WZ-.05],[WX+.2,-.4,WZ-.05],[WX+.2,-7,WZ-.05]];
+cable(motorPts,0x2a2a2a,.07);
+const ctPos=new THREE.Vector3(pbase.x,.75,pbase.z+.45);
+{const ct=new THREE.Group();ct.position.copy(ctPos);ct.scale.setScalar(MM);scene.add(ct);const r=add(new THREE.TorusGeometry(13,5,10,28),mat.blk,0,0,0,ct);r.rotation.x=Math.PI/2;bx(ct,mat.blk,26,30,14,0,0,-18);
+ const l=sticker(24,12,(c,w,h)=>{c.fillStyle='#1b1d21';c.fillRect(0,0,w,h);txt(c,'SCT-013-030',w/2,h/2,13,'#fff',700)},8);l.position.set(0,0,-10.9);ct.add(l)}
+const ctl2=[[ctPos.x+.25,ctPos.y,ctPos.z-.3],[ctPos.x+1,.5,ctPos.z-.1],[qbase.x,.45,qbase.z+.4],qbase];cable(ctl2,0x1b1d21,.025);
+const fltPts=[[WX+.28,-4.6,WZ-.05],[WX+.3,.4,WZ-.15],[WX+.6,.3,WZ-.5],[qleft.x,.3,2],[qleft.x,qleft.y-.3,qleft.z+.3],[qleft.x,qleft.y,qleft.z]];
+cable(fltPts,0x30353d,.03);
+const pb2=wp(P,PAa.gl(3)),qb3=wp(Q,QA.gl(3));cable([pb2,[pb2.x,.6,pb2.z+.3],[qb3.x,.6,qb3.z+.3],qb3],0x8a9098,.04);
+const sab=wp(S,new THREE.Vector3(0,-45,35));cable([sab,[sab.x,.7,sab.z+.2],[pb2.x+.2,.65,pb2.z+.25],pb2],0x8a9098,.03);
+
+/* cell tower */
+const T=new THREE.Group();T.position.set(16,0,-20);scene.add(T);
+const tm=M(0xb7bec7,{metalness:.6,roughness:.4});
+function beam(p1,p2,r,par){const a=new THREE.Vector3(...p1),b=new THREE.Vector3(...p2),L=a.distanceTo(b);const o=add(C(r,r,L,6),tm,0,0,0,par);o.position.copy(a).lerp(b,.5);o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),b.clone().sub(a).normalize());return o}
+const hw=y=>1.5-y*.07,cn=[[1,1],[1,-1],[-1,-1],[-1,1]];
+for(const [a,b] of cn)beam([a*hw(0),0,b*hw(0)],[a*hw(16),16,b*hw(16)],.07,T);
+for(let y=0;y<16;y+=2)for(let k=0;k<4;k++){const [a,b]=cn[k],[c,d]=cn[(k+1)%4];beam([a*hw(y+2),y+2,b*hw(y+2)],[c*hw(y+2),y+2,d*hw(y+2)],.035,T);beam([a*hw(y),y,b*hw(y)],[c*hw(y+2),y+2,d*hw(y+2)],.03,T)}
+for(let k=0;k<3;k++){const a=add(B(.25,1.3,.12),white,Math.cos(k*2.1)*.7,16.2,Math.sin(k*2.1)*.7,T);a.rotation.y=-k*2.1}
+const tTop=T.localToWorld(new THREE.Vector3(0,16.5,0));
+/* trees for scale */
+for(const [x,z,s] of [[-24,-18,1.2],[-6,-22,1],[8,-14,.9],[25,-6,1.1],[-28,2,.9]]){add(C(.18*s,.25*s,2.6*s,10),M(0x6b4a2f),x,1.3*s,z);add(new THREE.SphereGeometry(1.5*s,14,12),M(0x4f8a3c,{roughness:1}),x,3.3*s,z)}
+
+/* phones with iPhone-style Messages screens */
+function rr(w,h,r){const s=new THREE.Shape();s.moveTo(-w/2+r,-h/2);s.lineTo(w/2-r,-h/2);s.quadraticCurveTo(w/2,-h/2,w/2,-h/2+r);s.lineTo(w/2,h/2-r);s.quadraticCurveTo(w/2,h/2,w/2-r,h/2);s.lineTo(-w/2+r,h/2);s.quadraticCurveTo(-w/2,h/2,-w/2,h/2-r);s.lineTo(-w/2,-h/2+r);s.quadraticCurveTo(-w/2,-h/2,-w/2+r,-h/2);return s}
+function phone(x,z,ry,name){const g=new THREE.Group();g.position.set(x,4.4,z);g.rotation.y=ry;g.scale.setScalar(1.3);scene.add(g);
+ const body=new THREE.Mesh(new THREE.ExtrudeGeometry(rr(1.5,3.1,.28),{depth:.14,bevelEnabled:true,bevelSize:.04,bevelThickness:.04,bevelSegments:3}),M(0x8f9096,{metalness:.85,roughness:.3}));body.position.z=-.09;body.castShadow=true;g.add(body);
+ const c=document.createElement('canvas');c.width=480;c.height=1000;const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;
+ const scr=new THREE.Mesh(new THREE.ShapeGeometry(rr(1.38,2.98,.24)),new THREE.MeshBasicMaterial({map:t,toneMapped:false}));scr.position.z=.1;g.add(scr);
+ const uv=scr.geometry.attributes.uv,pos=scr.geometry.attributes.position;for(let k=0;k<uv.count;k++)uv.setXY(k,(pos.getX(k)+.69)/1.38,(pos.getY(k)+1.49)/2.98);
+ return {g,c,t,name,msgs:[]}}
+const phones={op:phone(7.4,4.2,-.4,'Owner')};
+function drawPhone(p){const g=p.c.getContext('2d'),W=480,H=1000;g.fillStyle='#000';g.fillRect(0,0,W,H);
+ g.fillStyle='#fff';g.font='600 26px Inter,sans-serif';g.fillText('13:12',52,56);g.fillStyle='#000';
+ g.fillStyle='#050505';g.beginPath();g.roundRect(W/2-70,24,140,42,21);g.fill();
+ for(let k=0;k<4;k++){g.fillStyle='#fff';g.fillRect(W-150+k*10,52-k*5,7,8+k*5)}g.strokeStyle='#fffa';g.lineWidth=2;g.beginPath();g.roundRect(W-98,36,44,22,6);g.stroke();g.fillStyle='#fff';g.fillRect(W-94,40,30,14);
+ g.fillStyle='#1c1c1e';g.fillRect(0,80,W,130);g.strokeStyle='#0a84ff';g.lineWidth=5;g.beginPath();g.moveTo(40,120);g.lineTo(26,136);g.lineTo(40,152);g.stroke();
+ const gr=g.createLinearGradient(0,95,0,160);gr.addColorStop(0,'#a5abb8');gr.addColorStop(1,'#6c7280');g.fillStyle=gr;g.beginPath();g.arc(W/2,128,32,0,7);g.fill();
+ g.fillStyle='#fff';g.font='700 24px Inter,sans-serif';g.textAlign='center';g.fillText('BC',W/2,137);g.font='600 22px Inter,sans-serif';g.fillText('Bore Controller ›',W/2,190);
+ g.fillStyle='#8e8e93';g.font='500 18px Inter,sans-serif';g.fillText(p.name+' · Text Message',W/2,240);g.textAlign='left';
+ let y=268;const show=p.msgs.slice(-6);
+ for(const [side,txt,isNew] of show){const L=txt.split('|');g.font='600 31px Inter,sans-serif';const bw=Math.min(Math.max(...L.map(l=>g.measureText(l).width))+40,W-70),bh=22+38*L.length;
+  const out=side==='out',bx=out?W-24-bw:24;g.fillStyle=out?'#0a84ff':(txt.startsWith('FAULT')||txt.startsWith('ALERT')?'#5a1f26':'#3a3a3c');
+  g.beginPath();g.roundRect(bx,y,bw,bh,26);g.fill();g.fillStyle='#fff';L.forEach((l,j)=>g.fillText(l,bx+20,y+44+j*38));y+=bh+18}
+ g.strokeStyle='#3a3a3c';g.lineWidth=2;g.beginPath();g.roundRect(30,H-120,W-60,52,26);g.stroke();g.fillStyle='#636366';g.font='22px Inter,sans-serif';g.fillText('Text Message',56,H-86);
+ g.fillStyle='#fff';g.beginPath();g.roundRect(W/2-80,H-34,160,9,5);g.fill();p.t.needsUpdate=true}
+/* signal paths */
+P.updateMatrixWorld();Q.updateMatrixWorld();const W=(g,x,y,z)=>g.localToWorld(new THREE.Vector3(x,y,z));
+const esp=wp(Q,QA.esp),rel=wp(Q,QA.rel),mod=wp(Q,QA.mod),antTop=wp(Q,QA.ant),opP=phones.op.g.position.clone().add(new THREE.Vector3(0,2.1,0)),J=k=>wp(Q,QA[k]);
+const qg=k=>wp(Q,QA.gl(k)),pg=k=>wp(P,PAa.gl(k));
+const cv=(pts)=>new THREE.CatmullRomCurve3(pts.map(p=>p.isVector3?p:new THREE.Vector3(...p)),false,'centripetal',.3);
+const arc=(a,b,h)=>cv([a,a.clone().lerp(b,.5).add(new THREE.Vector3(0,h,0)),b]);
+const low=(a,b,y=.62)=>[[a.x,y,a.z+.3],[b.x,y,b.z+.3]];
+const PATHS={
+ lvl:{c:0x2fd6ff,k:cv(fltPts.map(p=>new THREE.Vector3(...p)).concat([J('J3'),esp]))},
+ ct:{c:0x2fd6ff,k:cv(ctl2.map(p=>p.isVector3?p:new THREE.Vector3(...p)).concat([J('J2'),esp]))},
+ volt:{c:0x2fd6ff,k:cv([wp(P,PAa.zm),pg(2),...low(pg(2),qg(1)),qg(1),J('J5'),esp])},
+ fb:{c:0x2fd6ff,k:cv([wp(P,PAa.op),pg(3),...low(pg(3),qg(2),.7),qg(2),J('J6'),esp])},
+ uart:{c:0xa98bff,k:cv([esp,J('J7'),mod])},
+ gsmUp:{c:0xa98bff,k:arc(antTop,tTop,3)},
+ gsmOp:{c:0xa98bff,k:arc(tTop,opP,2)},
+ ctrl:{c:0xffc928,k:cv([esp,rel])},
+ rung:{c:0xff8a2a,k:cv([rel,J('J4'),qg(3),...low(qg(3),pg(3),.78),pg(3),wp(P,PAa.k1coil)])},
+ power:{c:0xff4d5e,k:cv(motorPts.map(p=>new THREE.Vector3(...p)))}};
+const glowG=new THREE.SphereGeometry(.075,12,10);
+for(const [n,p] of Object.entries(PATHS)){p.line=new THREE.Mesh(new THREE.TubeGeometry(p.k,160,.025,6),new THREE.MeshBasicMaterial({color:p.c,transparent:true,opacity:0}));scene.add(p.line);
+ p.dots=[];const N=Math.max(4,Math.round(p.k.getLength()*1.2));for(let k=0;k<N;k++){const d=new THREE.Mesh(glowG,new THREE.MeshBasicMaterial({color:p.c,toneMapped:false}));d.visible=false;d.userData.t=k/N;scene.add(d);p.dots.push(d)}}
+/* labels */
+const LB={well:['Borewell + pump','cut open so you can see inside',()=>new THREE.Vector3(WX,-6.6,WZ)],float:['Water level switch','tells the controller if the well is dry',()=>flt.position.clone().add(new THREE.Vector3(.3,.2,0))],
+ tank:['Overhead tank','',()=>new THREE.Vector3(TX,9.6,TZ)],panel:['Starter panel','MCB, surge arrester, 12 V supply, contactor, overload',()=>W(P,0,PH/2+5,60)],
+ sa1:['Local / Off / Remote switch (SA1)','local always overrides the phone',()=>W(S,0,48,40)],k1:['Contactor K1 + overload F2','the heavy switch for the motor',()=>W(P,-95,22,90)],zmpt:['Voltage sensor','ZMPT101B module',()=>W(P,0,-28,45)],opt:['Contactor feedback','230 V opto module',()=>W(P,65,-28,40)],
+ ct:['Current clamp','measures motor current',()=>ctPos.clone()],box:['Controller enclosure','your 110 × 85 mm PCB, buck module, modem',()=>W(Q,0,QH/2+5,50)],buck:['Buck module','LM2596, 12 V → 5 V',()=>W(Q,-42,-44,40)],esp:['U1 ESP32-WROOM-32E','checks number, PIN, safety',()=>esp.clone().add(new THREE.Vector3(0,.3,0))],
+ relay:['RLY1 = relay K2','SRD-12VDC-SL-C, switches K1’s coil',()=>rel.clone()],modem:['GSM modem','SIM800L V2.0 board on J7',()=>mod.clone()],tower:['Mobile network','',()=>tTop.clone()],
+ op:['Your phone','operator and admin',()=>opP.clone().add(new THREE.Vector3(0,.2,0))]};
+const lbH=$('labels');for(const [k,[a,b]] of Object.entries(LB)){const d=document.createElement('div');d.className='lbl';d.innerHTML=a+(b?'<small>'+b+'</small>':'');lbH.appendChild(d);LB[k].el=d}
+/* camera spots */
+const CAMS={all:[[-4,6.5,30],[-1,-.8,-3]],well:[[-6,-1,15],[-11,-4.5,4]],panel:[[-1.6,3.3,4.4],[-2.4,2.7,-1.9]],board:[[4.75,2.6,4.4],[4.6,2.3,-1.66]],sense:[[-1,4,15],[-4,0,0]],
+ phones:[[5,5,14.5],[7.4,4.4,3]],net:[[0,7,21],[7,6,-4]],start:[[-3,5,17],[-5,1,-1]],reply:[[2.5,6,16.5],[5.5,4.6,0]]};
+/* the story */
+const ALL=['well','tank','panel','box','tower','op'];
+const MODES={stages:[
+ {t:'1. The controller keeps watch',x:'Four sensors report all the time: is there water in the well, is the motor drawing current, is the mains voltage healthy, and has the contactor really switched.',tech:'Level switch on J3, CT1 clamp (SCT-013-030) on J2, ZMPT101B voltage module on J5, OPT1 on the K1 auxiliary contact to J6.',cam:'sense',f:['lvl','ct','volt','fb'],l:['float','ct','zmpt','opt']},
+ {t:'2. The ESP32 thinks',x:'The ESP32 is the brain. It reads the sensors, decides whether a message is allowed, and runs the safety rules. A watchdog restarts it if it ever hangs, and a restart always leaves the motor off.',tech:'Whitelist, PIN, rate limit, command parser, safety state machine, 40 s watchdog.',cam:'board',f:[],l:['esp','relay','modem','buck']},
+ {t:'3. You send a command',x:'You text “1234 ON”, or just give a missed call. The phone network delivers it to the modem, and the modem passes it to the ESP32.',tech:'SMS: +CMTI, then AT+CMGR. Call: +CLIP caller ID, whitelist and rate limit, rejected with ATH so it costs nothing.',cam:'net',f:['gsmOp:r','gsmUp:r','uart:r'],l:['op','tower','modem'],op:[['out','1234 ON']]},
+ {t:'4. Safety comes first',x:'Before starting, the ESP32 checks every rule. If any fails, it does not start the motor and tells you why.',tech:'Checked before start: water, voltage, no latched fault, 30 s restart lockout. Checked while running: overload, no current, K1 feedback, maximum run time.',cam:'sense',f:['lvl','volt'],l:['float','esp','panel'],ck:1,op:[['out','1234 ON']]},
+ {t:'5. The motor starts',x:'The ESP32 switches a small relay. The relay switches the big contactor in the panel, and the contactor switches the motor. Your phone never touches mains power directly.',tech:'IO27 drives Q3 and relay K2. K2’s NO contact closes the 230 V K1 coil circuit through F2 and PM1. SA1 on LOCAL bypasses K2; OFF stops everything.',cam:'start',f:['ctrl','rung','power'],l:['relay','sa1','k1','well'],m:'on',op:[['out','1234 ON']]},
+ {t:'6. You get a reply',x:'The controller texts back so you know it worked, and alerts you (and any other authorised number) if anything goes wrong.',tech:'Replies by AT+CMGS: Motor ON or OFF, STATUS (state, current, voltage, water level), fault alerts, timer auto-OFF.',cam:'reply',f:['uart','gsmUp','gsmOp'],l:['op','modem'],m:'on',op:[['out','1234 ON'],['in','Motor ON|(current, voltage)']]}],
+a:[
+ {t:'You text “1234 ON”',x:'You send your PIN and ON. A missed call works too.',cam:'phones',f:['gsmOp:r','gsmUp:r'],l:['op','tower'],op:[['out','1234 ON']]},
+ {t:'The modem receives it',x:'The modem tells the ESP32 a new message has arrived and hands over the sender and the text.',tech:'+CMTI, then AT+CMGR over UART (ESP32 IO16 / IO17).',cam:'board',f:['uart:r'],l:['modem','esp'],op:[['out','1234 ON']]},
+ {t:'Is this person allowed?',x:'Your number must be on the list and the PIN must be right. Anyone else is ignored and you get an alert.',cam:'board',f:[],l:['esp'],op:[['out','1234 ON']]},
+ {t:'All safety checks pass',x:'There is water in the well, the voltage is fine, there is no old fault, and the motor has rested long enough.',cam:'sense',f:['lvl','volt'],l:['float','esp'],ck:1,op:[['out','1234 ON']]},
+ {t:'Relay K2 clicks on',x:'The ESP32 switches relay K2, which powers the coil of contactor K1. K1 snaps shut.',tech:'The OPT1 module confirms K1 really closed.',cam:'panel',f:['ctrl','rung','fb'],l:['relay','k1','sa1'],k:1,op:[['out','1234 ON']]},
+ {t:'The motor is drawing current',x:'The current clamp confirms the motor is actually running. No current would mean a fault, and the motor is switched off again.',cam:'start',f:['power','ct'],l:['ct','k1','well'],m:'on',op:[['out','1234 ON']]},
+ {t:'Water flows to the tank',x:'The pump lifts water up the pipe to the tank. The ESP32 keeps checking every second.',cam:'all',f:['power','lvl','ct'],l:['well','tank'],m:'on',op:[['out','1234 ON']]},
+ {t:'You get “Motor ON”',x:'The controller texts back to confirm.',cam:'reply',f:['uart','gsmUp','gsmOp'],l:['op'],m:'on',op:[['out','1234 ON'],['in','Motor ON|(current, voltage)']]}],
+b:[
+ {t:'The motor is running',x:'Water is flowing to the tank. The ESP32 checks the sensors every second.',cam:'all',f:['lvl','ct','volt'],l:['well','float','box'],m:'on',op:[['out','1234 ON'],['in','Motor ON|(current, voltage)']]},
+ {t:'The well starts to run dry',x:'The water level drops below the level switch. Running a pump dry would damage it.',tech:'The ESP32 also watches for current falling below the dry-run limit.',cam:'well',f:['lvl'],l:['float','well'],m:'on',dry:1,op:[['out','1234 ON'],['in','Motor ON|(current, voltage)']]},
+ {t:'The ESP32 switches relay K2 off',x:'The stop happens first, before any message is sent.',tech:'Low water for 3 s: IO27 goes LOW and K2 opens the K1 coil circuit.',cam:'board',f:['ctrl'],l:['esp','relay'],m:'fault',dry:1,op:[['out','1234 ON'],['in','Motor ON|(current, voltage)']]},
+ {t:'The contactor opens, the motor stops',x:'K1 drops out and the pump stops. The controller checks that K1 really opened.',cam:'start',f:['fb'],l:['k1','well'],m:'fault',dry:1,op:[['out','1234 ON'],['in','Motor ON|(current, voltage)']]},
+ {t:'Start is refused until it is safe',x:'A low-water stop blocks restarting until the water is back. A latched fault, such as overload, also needs the admin to send RESET.',cam:'board',f:[],l:['esp'],m:'fault',dry:1,ck:2,op:[['out','1234 ON'],['in','Motor ON|(current, voltage)']]},
+ {t:'Everyone gets an alert',x:'Your phone, and any other authorised number, gets a text saying why the motor stopped.',cam:'reply',f:['uart','gsmUp','gsmOp'],l:['op'],m:'fault',dry:1,op:[['out','1234 ON'],['in','Motor ON|(current, voltage)'],['in','FAULT: dry run,|motor stopped']]}]};
+const CHECKS=['Water in well','Voltage OK','No latched fault','Rest time over','Run timer set'];
+let mode='stages',i=-1,timer=null,cur=null,motor=0,flowOn=0,camT=null;
+function render(){
+ const L=MODES[mode],s=L[i]||null;cur=s;
+ $('dots').innerHTML=L.map((_,n)=>`<button aria-label="Step ${n+1}" aria-pressed="${n===i}" data-n="${n}">${n+1}</button>`).join('');
+ $('t').textContent=s?s.t:'Your borewell, with a smart controller';
+ $('x').textContent=s?s.x:'Press Play, or pick a walkthrough. Each step shows one thing happening, in order. Drag the scene to look around.';
+ $('tech').textContent=s&&s.tech?'Technical detail: '+s.tech:'';
+ $('ck').innerHTML=s&&s.ck?CHECKS.map((c,n)=>`<span class="${s.ck===2&&n===0?'bad':''}">${s.ck===2&&n===0?'✕':'✓'} ${c}</span>`).join(''):'';
+ const m=s?(s.m||'off'):'off';
+ $('pM').className='pill '+(m==='on'?'on':m==='fault'?'flt':'');$('pM').textContent='Motor: '+(m==='on'?'running':m==='fault'?'stopped (dry run)':'off');
+ $('pW').className='pill '+(m==='on'?'on':'');$('pW').textContent='Water: '+(m==='on'?'flowing to tank':'not flowing');
+ const k=s&&(s.k||m==='on');$('pK').className='pill '+(k?'on':'');$('pK').textContent='Relay K2: '+(k?'closed':'open');
+ for(const [n,p] of Object.entries(PATHS)){p.on=0;p.rev=0}
+ for(const f of (s?s.f:[])){const [n,r]=f.split(':');PATHS[n].on=1;PATHS[n].rev=!!r}
+ const lab=s?s.l:ALL;for(const [kk,o] of Object.entries(LB)){o.show=lab.includes(kk);o.el.classList.toggle('hot',!!s&&lab.includes(kk))}
+ for(const ph of ['op']){const nm=(s&&s[ph])||[];phones[ph].msgs=nm;drawPhone(phones[ph])}
+ motor=m;const c=CAMS[s?s.cam:'all'];camT={p:new THREE.Vector3(...c[0]),t:new THREE.Vector3(...c[1]),s:0,p0:cam.position.clone(),t0:ctl.target.clone()};
+ if(!s||!s.dry)dryT=-3.6;else dryT=-5.6;
+}
+let dryT=-3.6;
+function go(n){i=Math.max(-1,Math.min(MODES[mode].length-1,n));render()}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='▶ Play'}
+function play(){if(timer)return stop();if(i>=MODES[mode].length-1)i=-1;go(i+1);$('play').textContent='❚❚ Pause';timer=setInterval(()=>{if(i>=MODES[mode].length-1)return stop();go(i+1)},6500)}
+$('play').onclick=play;$('next').onclick=()=>{stop();go(i+1)};$('prev').onclick=()=>{stop();go(i-1)};
+$('dots').onclick=e=>{const b=e.target.closest('button');if(b){stop();go(+b.dataset.n)}};
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{stop();mode=b.dataset.mode;document.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',x===b));go(0)});
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'){stop();go(i+1)}if(e.key==='ArrowLeft'){stop();go(i-1)}});
+ctl.addEventListener('start',()=>{camT=null});
+cam.position.set(...CAMS.all[0]);ctl.target.set(...CAMS.all[1]);
+function size(){const w=view.clientWidth,h=view.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<640?55:42;cam.updateProjectionMatrix()}
+new ResizeObserver(size).observe(view);size();render();
+const clock=new THREE.Clock();const ease=x=>x<.5?2*x*x:1-(-2*x+2)**2/2;
+function loop(){requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.05),tt=clock.elapsedTime;
+ if(camT){camT.s=Math.min(1,camT.s+dt/1.6);const e=ease(camT.s);cam.position.lerpVectors(camT.p0,camT.p,e);ctl.target.lerpVectors(camT.t0,camT.t,e);if(camT.s>=1)camT=null}
+ ctl.update();
+ const run=motor==='on';
+ pump.children.forEach(c=>{if(c.userData.fin)c.rotation.y+=run?dt*12:0});pump.position.x=WX+(run?Math.sin(tt*60)*.006:0);
+ ring.visible=!!(motor==='fault'||(cur&&cur.dry&&motor==='on'));ring.material.emissiveIntensity=1+Math.sin(tt*6)*.6;
+ setWell(wellTop+(dryT-wellTop)*Math.min(1,dt*1.2));
+ flt.position.y=Math.min(-4.8,wellTop-.05);flt.material.emissive.setHex(wellTop<-4.9?0xaa0000:0x664400);
+ for(const d of drops){d.visible=run;if(run){d.userData.t=(d.userData.t+dt*.11)%1;d.position.copy(pipeC.getPointAt(d.userData.t))}}
+ if(run)tank=Math.min(.95,tank+dt*.006);tw.material.opacity=.8;tw.scale.y=tank*2.2;tw.position.y=6.8+tank*1.1;
+ const kOn=run||(cur&&cur.k);P.userData.k1.position.z=kOn?80:88;P.userData.k1lamp.material.emissive.setHex(kOn?0x22ff66:0);relay.material.emissive.setHex(kOn?0x113366:0);
+ ledG.material.emissive.setHex(run?0x22ff66:0);ledR.material.emissive.setHex(motor==='fault'?0xff2233:0);
+ for(const p of Object.values(PATHS)){p.line.material.opacity+=((p.on?.55:0)-p.line.material.opacity)*Math.min(1,dt*5);
+  for(const d of p.dots){d.visible=!!p.on;if(p.on){d.userData.t=(d.userData.t+dt*(.9/p.k.getLength()*3))%1;d.position.copy(p.k.getPointAt(p.rev?1-d.userData.t:d.userData.t));d.scale.setScalar(1+Math.sin(tt*8+d.userData.t*20)*.15)}}}
+ const w=view.clientWidth,h=view.clientHeight;
+ for(const o of Object.values(LB)){const v=o[2]().project(cam);const vis=o.show&&v.z<1&&Math.abs(v.x)<1.05&&Math.abs(v.y)<1.05;o.el.style.opacity=vis?1:0;if(vis)o.el.style.transform=`translate(${(v.x*.5+.5)*w}px,${(-v.y*.5+.5)*h}px) translate(-50%,-120%)`}
+ R.render(scene,cam)}
+loop();
+}
+</script>
+</body></html>

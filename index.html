@@ -3,11 +3,45 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Adwin Jannes T Portfolio</title>
-<meta name="description" content="Portfolio of Adwin Jannes T, Embedded Systems Engineer. IoT hardware, microcontroller firmware and multi-layer PCB design.">
+<title>Adwin Jannes T | Embedded Systems Engineer: PCB Design, Firmware, IoT</title>
+<meta name="description" content="Adwin Jannes T, Embedded Systems Engineer at Spacemancraft. Schematic design, multilayer PCB layout in KiCad, microcontroller integration, IoT hardware and firmware.">
+<meta name="author" content="Adwin Jannes T">
+<meta name="theme-color" content="#05151a">
+<link rel="canonical" href="https://adwinjannest.github.io/Portfolio/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<!-- social sharing preview -->
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Adwin Jannes T">
+<meta property="og:title" content="Adwin Jannes T | Embedded Systems Engineer">
+<meta property="og:description" content="Embedded hardware, multilayer PCB design in KiCad, microcontrollers and IoT. Open to Embedded Systems Engineer roles.">
+<meta property="og:url" content="https://adwinjannest.github.io/Portfolio/">
+<meta property="og:image" content="https://adwinjannest.github.io/Portfolio/assets/images/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Adwin Jannes Tgit pull origin main, Embedded Systems Engineer: PCB design, microcontrollers, firmware, IoT">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Adwin Jannes T | Embedded Systems Engineer">
+<meta name="twitter:description" content="Embedded hardware, multilayer PCB design in KiCad, microcontrollers and IoT. Open to Embedded Systems Engineer roles.">
+<meta name="twitter:image" content="https://adwinjannest.github.io/Portfolio/assets/images/og-card.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Adwin Jannes T",
+  "jobTitle": "Embedded Systems Engineer",
+  "worksFor": { "@type": "Organization", "name": "Spacemancraft Pvt Ltd" },
+  "alumniOf": { "@type": "CollegeOrUniversity", "name": "Panimalar Engineering College" },
+  "address": { "@type": "PostalAddress", "addressRegion": "Tamil Nadu", "addressCountry": "IN" },
+  "email": "mailto:kumar.adwin@gmail.com",
+  "url": "https://adwinjannest.github.io/Portfolio/",
+  "sameAs": ["https://www.linkedin.com/in/adwin-jannes-t-9a4121279", "https://github.com/AdwinJannesT"],
+  "knowsAbout": ["Embedded systems", "PCB design", "KiCad", "Schematic design", "Multilayer PCB layout", "Microcontrollers", "STM32", "Embedded C", "Firmware development", "IoT", "UART", "SPI", "I2C"]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@50..125,100..900&display=swap" rel="stylesheet">
+<noscript><style>.ant3d-load,.ant3d-ui,.ant3d-hint,.pcb-stage{display:none!important}.ant3d-fallback{display:block!important}</style></noscript>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -205,7 +239,7 @@ button{cursor:pointer}
 .where{display:flex;align-items:center;gap:8px;margin-top:26px;color:var(--fr4);font-size:.94rem}
 .where .ico{color:var(--copper)}
 .hero-copy > *:not(.name){animation:rise .9s var(--ease) backwards}
-.hero-copy > .role{animation-delay:.55s}.hero-copy > .intro{animation-delay:.68s}.hero-copy > .cta{animation-delay:.8s}.hero-copy > .where{animation-delay:.92s}
+.hero-copy > .role{animation-delay:.55s}.hero-copy > .focus-line{animation-delay:.62s}.hero-copy > .open-to{animation-delay:1s}.hero-copy > .intro{animation-delay:.68s}.hero-copy > .cta{animation-delay:.8s}.hero-copy > .where{animation-delay:.92s}.hero-copy > .where.links{animation-delay:.96s}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}}
 
 .board{display:grid;gap:12px;min-width:0}
@@ -359,7 +393,7 @@ h4{font-family:var(--font-display);font-variation-settings:"wdth" 104,"wght" 600
 @media (hover:hover){.cert:hover::before{opacity:1}}
 .cert-ico{display:grid;place-items:center;width:46px;height:46px;flex:none;border-radius:50%;background:rgba(5,21,26,.6);border:1px solid var(--line)}
 .cert-ico .ico{width:24px;height:24px;stroke:url(#g-ct)}
-.cert h3{font-size:1.1rem}
+.cert h3,.cert h4{font-size:1.1rem}
 .cert p{color:var(--fr4);margin-top:4px;font-size:.95rem}
 .cert .by{color:var(--gold);font-weight:500}
 /* clickable certificate cards: the button covers the whole card */
@@ -491,6 +525,62 @@ footer nav a{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;bor
 .toast{position:fixed;left:50%;bottom:24px;z-index:80;max-width:min(92vw,460px);padding:12px 18px;border-radius:12px;background:rgba(11,37,45,.96);border:1px solid rgba(79,224,196,.45);box-shadow:0 20px 50px -15px #000;font-size:.94rem;transform:translate(-50%,24px);opacity:0;visibility:hidden;transition:opacity .3s,transform .3s var(--ease),visibility .3s}
 .toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
 
+/* hero: focus line, availability, icon button */
+.focus-line{margin-top:12px;color:var(--fr4);font-size:.95rem;letter-spacing:.01em}
+.focus-line b{color:var(--silk);font-weight:500}
+.where.links{margin-top:10px;gap:18px}
+.where-link{display:inline-flex;align-items:center;gap:7px;color:var(--fr4);text-decoration:none;transition:color .2s}
+.where-link .ico{color:var(--signal)}
+.where-link:hover,.where-link:focus-visible{color:var(--silk)}
+.focus-line b{white-space:nowrap}
+.open-to{display:flex;align-items:baseline;gap:8px;margin-top:8px;color:var(--fr4);font-size:.94rem}
+.open-to .dot{position:relative;top:-1px;width:8px;height:8px;border-radius:50%;background:var(--signal);box-shadow:0 0 0 4px rgba(79,224,196,.16),0 0 12px rgba(79,224,196,.7);flex:none}
+.xp-date{margin-left:auto;padding:6px 12px;border-radius:99px;border:1px solid rgba(79,224,196,.45);color:var(--signal);font-size:.85rem;font-weight:500;white-space:nowrap}
+.xp-date + .xp-tag{margin-left:0}
+/* projects: technical detail blocks */
+.proj-kicker{display:inline-flex;align-items:center;gap:8px;color:var(--gold);font-weight:500;font-size:.92rem}
+.proj-kicker .ico{color:var(--signal)}
+.spec{display:grid;gap:14px}
+.spec > div{display:grid;gap:4px}
+.spec dt{font-family:var(--font-display);font-variation-settings:"wdth" 104,"wght" 600;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--signal)}
+.spec dd{color:#d6e2de}
+.spec dd .pts{margin-top:2px}
+.proj-links{display:flex;flex-wrap:wrap;gap:10px}
+/* bore motor controller: preview opens the 3D walkthrough */
+.bore-open{position:relative;display:block;width:100%;margin:0 0 14px;padding:0;border:0;border-radius:var(--r-sm);background:none;overflow:hidden;cursor:pointer}
+.bore-open .proj-photo{transition:transform .5s var(--ease),filter .35s}
+.bore-badge{position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(5,11,20,.82);border:1px solid rgba(53,217,242,.45);color:var(--silk);font-size:.88rem;font-weight:600;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:border-color .3s,box-shadow .3s}
+.proj-vis .bore-badge .ico{display:inline-block;width:18px;height:18px;color:var(--cyan)}   /* .proj-vis svg would otherwise stretch it */
+@media (hover:hover){.bore-open:hover .proj-photo{transform:scale(1.03);filter:saturate(1.08)}.bore-open:hover .bore-badge{border-color:var(--cyan);box-shadow:0 0 18px rgba(53,217,242,.45)}}
+.bore-open:focus-visible{outline-offset:2px}
+.bore-open:focus-visible .bore-badge{border-color:var(--cyan)}
+.proj-sub{color:var(--gold);font-weight:500;margin-top:-6px}
+.feat-h{margin-top:4px;color:var(--silk);font-weight:500}
+.feat-h + .pts{margin:6px 0 10px}
+.bv-stage{padding:0;overflow:hidden}
+#project-bore .stats dd{font-size:clamp(1rem,1.6vw,1.2rem)}
+/* the details run long, so working principle and features sit under the visual: both columns end together */
+#project-bore{grid-template-areas:"vis body" "more body";grid-template-rows:auto 1fr;align-items:start;row-gap:clamp(20px,2.6vw,30px)}
+#project-bore .proj-vis{grid-area:vis}
+#project-bore .proj-body{grid-area:body}
+#project-bore .proj-more{grid-area:more}
+/* desktop: both columns start and end on the same line; the shorter one spreads its spare space evenly between its sections */
+@media (min-width:861px){
+  #project-bore .proj-body,#project-bore .proj-more{align-self:stretch;display:flex;flex-direction:column}
+  #project-bore .proj-body > dl.spec{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+  #project-bore .proj-body > .chips{margin-top:14px}
+  #project-bore .proj-more{justify-content:space-between;gap:14px}
+}
+@media (max-width:860px){#project-bore{grid-template-areas:"vis" "body" "more";grid-template-rows:auto}}
+.bv-frame{display:block;width:100%;height:100%;border:0;background:#0a1628}
+.proj-photo{display:block;width:100%;height:auto;border-radius:var(--r-sm);border:1px solid rgba(53,217,242,.16);background:#050b14;box-shadow:0 18px 40px -24px rgba(0,0,0,.8)}
+/* training vs certifications */
+.cert-group + .cert-group{margin-top:30px}
+.cert-group > h3{display:flex;align-items:center;gap:10px;margin-bottom:14px;font-size:1.05rem;color:var(--fr4);font-family:var(--font-body);font-weight:500;font-variation-settings:normal;letter-spacing:.06em;text-transform:uppercase}
+.cert-group > h3::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.cert .when{color:var(--fr4);font-size:.88rem}
+@media (max-width:520px){.xp-date{margin-left:0}}
+
 /* Reduced motion (for example Windows "Animation effects" off): animations stay on, but calmer.
    No smooth-scroll jumps, no drifting glows, and content fades in place instead of sliding. */
 @media (prefers-reduced-motion:reduce){
@@ -498,6 +588,9 @@ footer nav a{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;bor
   .glow{animation:none}
   [data-reveal].pre,[data-reveal="left"].pre,[data-reveal="right"].pre,[data-reveal="zoom"].pre{transform:none}
   .in .chip{animation-name:fade-in}
+  .wave svg{animation-duration:12s}
+  .ant .ring{animation-duration:7s}
+  .hero-copy > *:not(.name){animation-name:fade-in}
   .reach li:hover,.reach li:active,.reach li:has(:focus-visible),.reach li:hover .reach-ico .ico,.reach li:active .reach-ico .ico,.reach-loc:hover .reach-go,.reach-loc:active .reach-go,.reach-loc:has(:focus-visible) .reach-go{transform:none}
 }
 @keyframes fade-in{from{opacity:.15}}
@@ -549,6 +642,7 @@ footer nav a{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;bor
   <symbol id="i-fit" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 12h6"/></symbol>
   <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
   <symbol id="i-unfull" viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></symbol>
+  <symbol id="i-git" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="8" r="2.2"/><path d="M6 7.2v9.6M18 10.2c0 4-4.5 3.2-10.4 6.9"/></symbol>
   <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
 </svg>
 
@@ -572,8 +666,8 @@ footer nav a{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;bor
       <a href="#about">About</a>
       <a href="#skills">Skills</a>
       <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
       <a href="#capabilities">Capabilities</a>
-      <a href="#academic">Academic</a>
       <a href="#education">Education</a>
       <a href="#certifications">Certifications</a>
       <a href="#extracurricular">Activities</a>
@@ -601,15 +695,18 @@ footer nav a{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;bor
         <span class="name-line" aria-hidden="true">Jannes T</span>
       </h1>
       <p class="role">Embedded Systems Engineer</p>
-      <p class="intro">I design embedded hardware and electronics for IoT products and small satellite systems, from schematic and component selection through multilayer PCB layout and BOM preparation.</p>
+      <p class="focus-line"><b>PCB design</b> · <b>Microcontrollers</b> · <b>Firmware</b> · <b>IoT hardware</b></p>
+      <p class="intro">I design embedded hardware at Spacemancraft for IoT products and small satellite systems: system architecture, component selection, schematics and multilayer PCB layout in KiCad, and microcontroller integration into compact boards.</p>
       <div class="cta">
-        <a class="btn btn-primary" href="#experience">View experience</a>
+        <a class="btn btn-primary" href="#projects">View projects</a>
         <a class="btn btn-glass" href="assets/Adwin_Jannes_Resume.pdf" download="Adwin_Jannes_Resume.pdf" data-resume>
           <svg class="ico" aria-hidden="true"><use href="#i-down"/></svg>Download resume
         </a>
         <a class="btn btn-text" href="#contact">Contact me</a>
       </div>
       <p class="where"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>Kanyakumari District, Tamil Nadu, India</p>
+      <p class="where links"><a class="where-link" href="https://github.com/AdwinJannesT" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-git"/></svg>GitHub</a><a class="where-link" href="https://www.linkedin.com/in/adwin-jannes-t-9a4121279" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-in"/></svg>LinkedIn</a></p>
+      <p class="open-to"><span class="dot" aria-hidden="true"></span>Open to Embedded Systems Engineer roles</p>
     </div>
 
     <div class="board">
@@ -630,7 +727,7 @@ footer nav a{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;bor
       <div data-reveal="left">
         <div class="badge glass" data-tilt>
           <div class="badge-slot" aria-hidden="true"></div>
-          <div class="badge-photo"><img src="assets/photo.jpg" width="384" height="502" alt="Portrait of Adwin Jannes T"></div>
+          <div class="badge-photo"><img src="assets/photo.jpg" width="384" height="502" loading="lazy" decoding="async" alt="Portrait of Adwin Jannes T"></div>
           <div class="badge-meta">
             <span class="badge-name">Adwin Jannes T</span>
             <span class="badge-role">Embedded Systems Engineer</span>
@@ -640,12 +737,16 @@ footer nav a{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;bor
         </div>
       </div>
       <div class="about-copy" data-reveal="right">
-        <p>I'm an Embedded Systems Engineer with a B.E. in Electronics and Communication Engineering and hands-on experience in IoT hardware, microcontroller-based control systems and PCB design at Spacemancraft Pvt Ltd.</p>
-        <p>I want to design reliable, production-ready embedded hardware and firmware for IoT and space applications, while growing into advanced embedded, RF and aerospace electronics roles.</p>
+        <p>I'm an Embedded Systems Engineer with a B.E. in Electronics and Communication Engineering from Panimalar Engineering College. Since September 2026 I have worked at Spacemancraft Pvt Ltd on embedded hardware for IoT products and small satellite systems.</p>
+        <p>My work runs from the system level down to the board: I define the architecture, select components, design the power architecture, capture schematics and lay out multilayer PCBs in KiCad, then prepare the BOM for the build. Space-constrained boards have taught me to settle the constraints early and design around them.</p>
+        <p>Before that, I built Raspberry Pi based IoT monitoring during an internship at Keltron and designed a dual-band mm-Wave MIMO antenna, using machine-learning models to cut simulation runs. I want to grow across hardware and firmware, and bring AI to embedded systems.</p>
         <ul class="focus" aria-label="What I work on">
-          <li class="glass"><svg class="ico" aria-hidden="true"><use href="#i-radio"/></svg>IoT hardware</li>
-          <li class="glass"><svg class="ico" aria-hidden="true"><use href="#i-mcu"/></svg>Microcontroller-based control systems</li>
-          <li class="glass"><svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg>PCB design</li>
+          <li class="glass"><svg class="ico" aria-hidden="true"><use href="#i-cpu"/></svg>Embedded systems development</li>
+          <li class="glass"><svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg>PCB design and hardware development</li>
+          <li class="glass"><svg class="ico" aria-hidden="true"><use href="#i-mcu"/></svg>Microcontrollers</li>
+          <li class="glass"><svg class="ico" aria-hidden="true"><use href="#i-radio"/></svg>IoT and electronics</li>
+          <li class="glass"><svg class="ico" aria-hidden="true"><use href="#i-code"/></svg>Firmware development</li>
+          <li class="glass"><svg class="ico" aria-hidden="true"><use href="#i-sine"/></svg>AI and embedded systems</li>
         </ul>
         <div class="facts">
           <div>
@@ -665,54 +766,39 @@ footer nav a{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;bor
   <section class="sec" id="skills">
     <header class="sec-head" data-reveal>
       <h2><span class="via"></span>Technical skills</h2>
-      <p class="sec-sub">Nine groups, from the silicon up to the simulation tools.</p>
+      <p class="sec-sub">From the code on the microcontroller down to the copper on the board.</p>
     </header>
     <ul class="skills" data-stagger>
       <li data-reveal><article class="skill glass" data-tilt>
         <i class="pins l" aria-hidden="true"></i><i class="pins r" aria-hidden="true"></i><i class="pin1" aria-hidden="true"></i>
-        <div class="skill-top"><span class="skill-ico"><svg class="ico" aria-hidden="true"><use href="#i-cpu"/></svg></span><h3>Embedded hardware</h3></div>
-        <ul class="chips"><li class="chip">Raspberry Pi</li><li class="chip">GPIO interfacing</li><li class="chip">GSM modem (SIM800L)</li><li class="chip">Sensors (DHT11)</li><li class="chip">LCD</li><li class="chip">Motor drive</li></ul>
+        <div class="skill-top"><span class="skill-ico"><svg class="ico" aria-hidden="true"><use href="#i-term"/></svg></span><h3>Programming</h3></div>
+        <ul class="chips"><li class="chip">Embedded C</li><li class="chip">C++</li><li class="chip">Python</li><li class="chip">Java</li><li class="chip">SQL (basics)</li></ul>
       </article></li>
       <li data-reveal><article class="skill glass" data-tilt>
         <i class="pins l" aria-hidden="true"></i><i class="pins r" aria-hidden="true"></i><i class="pin1" aria-hidden="true"></i>
-        <div class="skill-top"><span class="skill-ico"><svg class="ico" aria-hidden="true"><use href="#i-mcu"/></svg></span><h3>Microcontrollers and platforms</h3></div>
-        <ul class="chips"><li class="chip">STM32 (ARM Cortex-M)</li><li class="chip">ESP32</li><li class="chip">Arduino</li></ul>
-      </article></li>
-      <li data-reveal><article class="skill glass" data-tilt>
-        <i class="pins l" aria-hidden="true"></i><i class="pins r" aria-hidden="true"></i><i class="pin1" aria-hidden="true"></i>
-        <div class="skill-top"><span class="skill-ico"><svg class="ico" aria-hidden="true"><use href="#i-code"/></svg></span><h3>Embedded software</h3></div>
-        <ul class="chips"><li class="chip">Embedded C/C++</li><li class="chip">RTOS</li><li class="chip">Firmware development</li></ul>
-      </article></li>
-      <li data-reveal><article class="skill glass" data-tilt>
-        <i class="pins l" aria-hidden="true"></i><i class="pins r" aria-hidden="true"></i><i class="pin1" aria-hidden="true"></i>
-        <div class="skill-top"><span class="skill-ico"><svg class="ico" aria-hidden="true"><use href="#i-bus"/></svg></span><h3>Communication protocols</h3></div>
-        <ul class="chips"><li class="chip">UART</li><li class="chip">SPI</li><li class="chip">I2C</li><li class="chip">CAN</li></ul>
-        <div class="wave" aria-hidden="true"><svg viewBox="0 0 640 22" preserveAspectRatio="none"><path d="M0 18h20V4h20v14h40V4h20v14h20V4h40v14h20V4h20v14h60V4h20v14h20V4h20v14h20V4h20v14h20V4h40v14h40V4h20v14h20V4h20v14h60V4h20v14h20V4h20v14"/></svg></div>
+        <div class="skill-top"><span class="skill-ico"><svg class="ico" aria-hidden="true"><use href="#i-mcu"/></svg></span><h3>Microcontrollers and hardware</h3></div>
+        <ul class="chips"><li class="chip">STM32 (ARM Cortex-M)</li><li class="chip">Raspberry Pi Pico</li><li class="chip">ESP32</li><li class="chip">Arduino</li><li class="chip">Raspberry Pi</li><li class="chip">GSM modem (SIM800L)</li><li class="chip">Sensors (DHT11)</li><li class="chip">LCD</li><li class="chip">Motor drive</li></ul>
       </article></li>
       <li data-reveal><article class="skill glass" data-tilt>
         <i class="pins l" aria-hidden="true"></i><i class="pins r" aria-hidden="true"></i><i class="pin1" aria-hidden="true"></i>
         <div class="skill-top"><span class="skill-ico"><svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg></span><h3>PCB design</h3></div>
-        <ul class="chips"><li class="chip">KiCad schematic capture</li><li class="chip">Multi-layer PCB layout</li><li class="chip">BOM preparation</li><li class="chip">Proteus</li><li class="chip">Altium</li><li class="chip">Eagle</li></ul>
+        <ul class="chips"><li class="chip">KiCad</li><li class="chip">Schematic design</li><li class="chip">PCB layout</li><li class="chip">Multilayer PCB design</li><li class="chip">Component selection</li><li class="chip">Power architecture</li><li class="chip">BOM preparation</li><li class="chip">Proteus</li><li class="chip">Altium</li><li class="chip">Eagle</li></ul>
       </article></li>
       <li data-reveal><article class="skill glass" data-tilt>
         <i class="pins l" aria-hidden="true"></i><i class="pins r" aria-hidden="true"></i><i class="pin1" aria-hidden="true"></i>
-        <div class="skill-top"><span class="skill-ico"><svg class="ico" aria-hidden="true"><use href="#i-radio"/></svg></span><h3>IoT</h3></div>
-        <ul class="chips"><li class="chip">Remote control and monitoring</li><li class="chip">Blynk IoT</li><li class="chip">Linux basics</li></ul>
+        <div class="skill-top"><span class="skill-ico"><svg class="ico" aria-hidden="true"><use href="#i-bus"/></svg></span><h3>Embedded development</h3></div>
+        <ul class="chips"><li class="chip">GPIO</li><li class="chip">ADC</li><li class="chip">PWM</li><li class="chip">UART</li><li class="chip">SPI</li><li class="chip">I2C</li><li class="chip">CAN</li><li class="chip">Microcontroller peripherals</li><li class="chip">RTOS</li><li class="chip">Firmware development</li></ul>
+        <div class="wave" aria-hidden="true"><svg viewBox="0 0 640 22" preserveAspectRatio="none"><path d="M0 18h20V4h20v14h40V4h20v14h20V4h40v14h20V4h20v14h60V4h20v14h20V4h20v14h20V4h20v14h20V4h40v14h40V4h20v14h20V4h20v14h60V4h20v14h20V4h20v14"/></svg></div>
       </article></li>
       <li data-reveal><article class="skill glass" data-tilt>
         <i class="pins l" aria-hidden="true"></i><i class="pins r" aria-hidden="true"></i><i class="pin1" aria-hidden="true"></i>
-        <div class="skill-top"><span class="skill-ico"><svg class="ico" aria-hidden="true"><use href="#i-term"/></svg></span><h3>Programming</h3></div>
-        <ul class="chips"><li class="chip">Python</li><li class="chip">SQL (basics)</li></ul>
+        <div class="skill-top"><span class="skill-ico"><svg class="ico" aria-hidden="true"><use href="#i-tools"/></svg></span><h3>Development tools</h3></div>
+        <ul class="chips"><li class="chip">STM32CubeIDE</li><li class="chip">VS Code</li><li class="chip">Git and GitHub</li><li class="chip">Linux</li><li class="chip">Wokwi</li><li class="chip">Keil</li><li class="chip">Arduino IDE</li></ul>
       </article></li>
       <li data-reveal><article class="skill glass" data-tilt>
         <i class="pins l" aria-hidden="true"></i><i class="pins r" aria-hidden="true"></i><i class="pin1" aria-hidden="true"></i>
-        <div class="skill-top"><span class="skill-ico"><svg class="ico" aria-hidden="true"><use href="#i-tools"/></svg></span><h3>Tools and IDEs</h3></div>
-        <ul class="chips"><li class="chip">Keil</li><li class="chip">STM32CubeIDE</li><li class="chip">Arduino IDE</li><li class="chip">Git/GitHub</li></ul>
-      </article></li>
-      <li data-reveal><article class="skill glass" data-tilt>
-        <i class="pins l" aria-hidden="true"></i><i class="pins r" aria-hidden="true"></i><i class="pin1" aria-hidden="true"></i>
-        <div class="skill-top"><span class="skill-ico"><svg class="ico" aria-hidden="true"><use href="#i-sine"/></svg></span><h3>Simulation</h3></div>
-        <ul class="chips"><li class="chip">CST Studio Suite</li><li class="chip">Jupyter Notebook</li></ul>
+        <div class="skill-top"><span class="skill-ico"><svg class="ico" aria-hidden="true"><use href="#i-radio"/></svg></span><h3>IoT, simulation and RF</h3></div>
+        <ul class="chips"><li class="chip">Remote monitoring and control</li><li class="chip">Blynk IoT</li><li class="chip">CST Studio Suite</li><li class="chip">Jupyter Notebook</li></ul>
       </article></li>
     </ul>
   </section>
@@ -728,6 +814,7 @@ footer nav a{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;bor
       <header class="xp-head">
         <span class="xp-ico"><svg class="ico" aria-hidden="true"><use href="#i-case"/></svg></span>
         <div><h3>Embedded Systems Engineer</h3><p class="xp-org">Spacemancraft Pvt Ltd</p></div>
+        <span class="xp-date">Sep 2026 – Present</span>
       </header>
       <p class="xp-sum">Working on embedded hardware and electronics for IoT products and small satellite systems.</p>
       <ul class="pts">
@@ -745,38 +832,21 @@ footer nav a{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;bor
       <header class="xp-head">
         <span class="xp-ico"><svg class="ico" aria-hidden="true"><use href="#i-radio"/></svg></span>
         <div><h3>IoT Training Intern</h3><p class="xp-org">Keltron Knowledge Center, Trivandrum</p></div>
-        <span class="xp-tag">1 month</span>
+        <span class="xp-date">Jun 2024</span><span class="xp-tag">4 weeks</span>
       </header>
       <ul class="pts">
-        <li>Completed IoT training covering Linux basics, Raspberry Pi fundamentals and GPIO interfacing.</li>
-        <li>Interfaced LED, potentiometer, LCD, pushbutton and DHT11 sensor; built remote monitoring and control with Blynk IoT virtual gauges.</li>
+        <li>Completed a 4-week IoT internship (3 to 30 June 2024) covering Linux, Raspberry Pi fundamentals and GPIO input and output.</li>
+        <li>Interfaced an LED, potentiometer, LCD, pushbutton and DHT11 sensor to a Raspberry Pi, and built remote monitoring and control of the DHT11 through Blynk IoT virtual gauges.</li>
       </ul>
       <button class="btn btn-glass btn-sm xp-cert" type="button" data-cert="iot-internship" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg>View Internship Certificate</button>
     </article>
   </section>
 
-  <!-- ENGINEERING CAPABILITIES -->
-  <section class="sec" id="capabilities">
+  <!-- PROJECTS -->
+  <section class="sec" id="projects">
     <header class="sec-head" data-reveal>
-      <h2><span class="via"></span>Engineering capabilities</h2>
-    </header>
-    <ul class="caps" data-stagger>
-      <li class="cap-item glass" data-reveal><span class="cap-ico"><svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg></span>PCB Design &amp; Development</li>
-      <li class="cap-item glass" data-reveal><span class="cap-ico"><svg class="ico" aria-hidden="true"><use href="#i-cpu"/></svg></span>Embedded Hardware Engineering</li>
-      <li class="cap-item glass" data-reveal><span class="cap-ico"><svg class="ico" aria-hidden="true"><use href="#i-schem"/></svg></span>Schematic Design</li>
-      <li class="cap-item glass" data-reveal><span class="cap-ico"><svg class="ico" aria-hidden="true"><use href="#i-stackup"/></svg></span>Multilayer PCB Layout</li>
-      <li class="cap-item glass" data-reveal><span class="cap-ico"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg></span>Electronic Component Selection</li>
-      <li class="cap-item glass" data-reveal><span class="cap-ico"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg></span>BOM Preparation</li>
-      <li class="cap-item glass" data-reveal><span class="cap-ico"><svg class="ico" aria-hidden="true"><use href="#i-mcu"/></svg></span>Microcontroller Integration</li>
-      <li class="cap-item glass" data-reveal><span class="cap-ico"><svg class="ico" aria-hidden="true"><use href="#i-pulse"/></svg></span>Hardware Testing &amp; Debugging</li>
-      <li class="cap-item glass" data-reveal><span class="cap-ico"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg></span>Technical Documentation</li>
-    </ul>
-  </section>
-
-  <!-- ACADEMIC PROJECT -->
-  <section class="sec" id="academic">
-    <header class="sec-head" data-reveal>
-      <h2><span class="via"></span>Academic project</h2>
+      <h2><span class="via"></span>Projects</h2>
+      <p class="sec-sub">Internship and academic work. Spacemancraft designs stay confidential and are not shown here.</p>
     </header>
     <article class="proj glass" id="project-antenna" data-reveal>
       <div class="proj-vis">
@@ -799,17 +869,99 @@ footer nav a{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;bor
         <p class="fig-note">3D model rebuilt from the CST Studio Suite project file. The figures are the simulated results.</p>
       </div>
       <div class="proj-body">
+        <p class="proj-kicker"><svg class="ico" aria-hidden="true"><use href="#i-radio"/></svg>Academic project · RF and machine learning</p>
         <h3>High-Gain, High-Isolation mm-Wave MIMO Antenna</h3>
-        <p class="proj-meta">Academic project</p>
-        <ul class="pts">
-          <li>Designed a compact dual-band (26/38 GHz) MIMO antenna on FR4 for 5G mmWave and simulated S-parameters, gain, bandwidth and radiation.</li>
-          <li>Used Random Forest and CatBoost regression to predict gain, cutting simulation iterations.</li>
-          <li>Achieved peak gains of 6.5 dB and 6.8 dB, isolation above 30 dB and ECC below 0.0014.</li>
-        </ul>
-        <h4 class="vh">Technologies</h4>
-        <ul class="chips"><li class="chip">CST Studio Suite</li><li class="chip">Python</li><li class="chip">Random Forest</li><li class="chip">CatBoost</li><li class="chip">5G mmWave</li></ul>
+        <p>A compact dual-band MIMO antenna for 5G mm-Wave at 26 and 38 GHz, designed and simulated on an FR4 board.</p>
+        <dl class="spec">
+          <div><dt>Objective</dt><dd>High gain and high isolation between MIMO elements in both bands, on a compact low-cost FR4 board.</dd></div>
+          <div><dt>Engineering challenge</dt><dd>Keeping closely spaced elements isolated at mm-Wave frequencies while each full-wave simulation run takes time.</dd></div>
+          <div><dt>Implementation</dt><dd><ul class="pts">
+            <li>Four two-element feed networks around a central parasitic patch, modelled in CST Studio Suite.</li>
+            <li>Simulated S-parameters, gain, bandwidth and radiation patterns.</li>
+            <li>Trained Random Forest and CatBoost regression models in Python to predict gain, cutting the number of simulation iterations.</li>
+          </ul></dd></div>
+          <div><dt>Results (simulated)</dt><dd>Peak gains of 6.5 dB and 6.8 dB, isolation above 30 dB and ECC below 0.0014.</dd></div>
+        </dl>
+        <h4 class="vh">Tools and technologies</h4>
+        <ul class="chips"><li class="chip">CST Studio Suite</li><li class="chip">Python</li><li class="chip">Random Forest</li><li class="chip">CatBoost</li><li class="chip">FR4</li><li class="chip">5G mm-Wave</li></ul>
+        <!-- TODO(Adwin): add a GitHub repo link or the project report PDF here if you have one, e.g.
+        <div class="proj-links"><a class="btn btn-glass btn-sm" href="REPORT-OR-REPO-URL" target="_blank" rel="noopener">Project report (PDF)</a></div> -->
       </div>
     </article>
+
+    <article class="proj glass" id="project-bore" data-reveal>
+      <div class="proj-vis">
+        <button class="bore-open" type="button" data-bore-open aria-haspopup="dialog" aria-label="Explore the interactive 3D walkthrough of the bore motor controller">
+          <img class="proj-photo" src="assets/images/bore-motor-3d-preview.webp" width="1600" height="900" loading="lazy" decoding="async" alt="3D scene of the bore motor controller: cut-away borewell and pump, overhead tank, starter panel, controller enclosure, cell tower and a phone receiving text messages.">
+          <span class="bore-badge"><svg class="ico" aria-hidden="true"><use href="#i-cine"/></svg>Explore 3D working</span>
+        </button>
+        <dl class="stats">
+          <div><dt>Controller</dt><dd>ESP32</dd></div>
+          <div><dt>GSM modem</dt><dd>SIM800L</dd></div>
+          <div><dt>Sensing</dt><dd>Voltage + current</dd></div>
+          <div><dt>Switching</dt><dd>Relay → contactor</dd></div>
+        </dl>
+        <p class="fig-note">Still from the interactive 3D walkthrough. The walkthrough illustrates the intended operation; its messages and readings are examples, not test results.</p>
+      </div>
+      <dl class="spec proj-more">
+          <div><dt>Working principle</dt><dd>The sensors report water level, motor current, mains voltage and contactor state to the ESP32. A text command or a missed call reaches the ESP32 through the GSM modem; after the number, PIN and safety checks, it switches relay K2, which drives contactor K1 and the motor, and replies by SMS.</dd></div>
+          <div><dt>Engineering features</dt><dd>
+            <p class="feat-h">Designed into the PCB</p>
+            <ul class="pts">
+              <li>ESP32-based processing with GSM communication over UART.</li>
+              <li>Voltage and current monitoring inputs, and a water-level input.</li>
+              <li>Motor switching through relay K2 and contactor K1.</li>
+            </ul>
+            <p class="feat-h">Planned in firmware, shown in the 3D walkthrough</p>
+            <ul class="pts">
+              <li>SMS-based motor control and missed-call operation.</li>
+              <li>PIN and authorised-number verification.</li>
+              <li>Motor protection, with a dry-run fault demonstration.</li>
+              <li>Watchdog-based recovery.</li>
+            </ul>
+          </dd></div>
+      </dl>
+      <div class="proj-body">
+        <p class="proj-kicker"><svg class="ico" aria-hidden="true"><use href="#i-mcu"/></svg>Internship project · Keltron · ESP32, GSM and PCB design</p>
+        <h3>ESP32-Based Smart Bore Motor Controller</h3>
+        <p class="proj-sub">Embedded IoT-based remote borewell motor monitoring and control system.</p>
+        <p>An ESP32-based smart bore motor controller designed to operate a borewell pump remotely using SMS and missed-call commands, with safety monitoring and automatic fault handling.</p>
+        <dl class="spec">
+          <div><dt>Objective</dt><dd>Develop an ESP32-based remote borewell motor controller with SMS and missed-call operation and safety monitoring.</dd></div>
+          <div><dt>Status</dt><dd>Design stage: schematic and PCB (rev 0.1) designed in KiCad. Firmware and hardware testing come next.</dd></div>
+          <div><dt>Hardware</dt><dd><ul class="pts">
+            <li>ESP32-WROOM-32E controller with a SIM800L V2.0 GSM modem.</li>
+            <li>ZMPT101B voltage sensor and SCT-013-030 current sensor.</li>
+            <li>SRD-12VDC-SL-C relay switching contactor K1, and a water-level input.</li>
+            <li>LM2596 buck converter, 12 V to 5 V.</li>
+          </ul></dd></div>
+          <div><dt>Software and tools</dt><dd>KiCad for the schematic and PCB. Planned: ESP32 firmware in Embedded C/C++, with UART and GSM communication to the modem.</dd></div>
+        </dl>
+        <h4 class="vh">Technologies</h4>
+        <ul class="chips"><li class="chip">ESP32</li><li class="chip">SIM800L GSM</li><li class="chip">KiCad</li><li class="chip">Embedded C/C++</li><li class="chip">UART</li><li class="chip">IoT</li></ul>
+        <div class="proj-links">
+          <button class="btn btn-primary btn-sm" type="button" data-bore-open aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href="#i-cine"/></svg>Explore 3D working</button>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ENGINEERING CAPABILITIES -->
+  <section class="sec" id="capabilities">
+    <header class="sec-head" data-reveal>
+      <h2><span class="via"></span>Engineering capabilities</h2>
+    </header>
+    <ul class="caps" data-stagger>
+      <li class="cap-item glass" data-reveal><span class="cap-ico"><svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg></span>PCB Design &amp; Development</li>
+      <li class="cap-item glass" data-reveal><span class="cap-ico"><svg class="ico" aria-hidden="true"><use href="#i-cpu"/></svg></span>Embedded Hardware Engineering</li>
+      <li class="cap-item glass" data-reveal><span class="cap-ico"><svg class="ico" aria-hidden="true"><use href="#i-schem"/></svg></span>Schematic Design</li>
+      <li class="cap-item glass" data-reveal><span class="cap-ico"><svg class="ico" aria-hidden="true"><use href="#i-stackup"/></svg></span>Multilayer PCB Layout</li>
+      <li class="cap-item glass" data-reveal><span class="cap-ico"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg></span>Electronic Component Selection</li>
+      <li class="cap-item glass" data-reveal><span class="cap-ico"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg></span>BOM Preparation</li>
+      <li class="cap-item glass" data-reveal><span class="cap-ico"><svg class="ico" aria-hidden="true"><use href="#i-mcu"/></svg></span>Microcontroller Integration</li>
+      <li class="cap-item glass" data-reveal><span class="cap-ico"><svg class="ico" aria-hidden="true"><use href="#i-pulse"/></svg></span>Hardware Testing &amp; Debugging</li>
+      <li class="cap-item glass" data-reveal><span class="cap-ico"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg></span>Technical Documentation</li>
+    </ul>
   </section>
 
   <!-- EDUCATION -->
@@ -848,30 +1000,43 @@ footer nav a{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;bor
   <!-- CERTIFICATIONS -->
   <section class="sec" id="certifications">
     <header class="sec-head" data-reveal>
-      <h2><span class="via"></span>Certifications and training</h2>
+      <h2><span class="via"></span>Training and certifications</h2>
     </header>
-    <ul class="certs" data-stagger>
-      <li class="cert glass" data-reveal>
-        <span class="cert-ico"><svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg></span>
-        <div><h3>PCB Design using KiCad, Prototype Development and Fabrication</h3><p><span class="by">Panimalar Engineering College</span></p><p>3-day workshop, 25 to 27 Sep 2023</p><p class="cert-view" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg><span>View certificate</span></p></div>
-        <button class="cert-open" type="button" data-cert="pcb-kicad" aria-haspopup="dialog" aria-label="View certificate: PCB Design using KiCad, Prototype Development and Fabrication"></button>
-      </li>
-      <li class="cert glass" data-reveal>
-        <span class="cert-ico"><svg class="ico" aria-hidden="true"><use href="#i-term"/></svg></span>
-        <div><h3>Introduction and OOPS in Python</h3><p><span class="by">Infosys Springboard</span></p><p class="cert-view" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg><span>View certificate</span></p></div>
-        <button class="cert-open" type="button" data-cert="python" aria-haspopup="dialog" aria-label="View certificate: Introduction and OOPS in Python"></button>
-      </li>
-      <li class="cert glass" data-reveal>
-        <span class="cert-ico"><svg class="ico" aria-hidden="true"><use href="#i-award"/></svg></span>
-        <div><h3>SQL</h3><p><span class="by">Microsoft Azure, Coursera</span></p><p class="cert-view" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg><span>View certificate</span></p></div>
-        <button class="cert-open" type="button" data-cert="azure-sql" aria-haspopup="dialog" aria-label="View certificate: SQL, Microsoft Azure, Coursera"></button>
-      </li>
-      <li class="cert glass" data-reveal>
-        <span class="cert-ico"><svg class="ico" aria-hidden="true"><use href="#i-award"/></svg></span>
-        <div><h3>AI for Real World Application</h3><p><span class="by">TCS iON</span></p><p class="cert-view" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg><span>View certificate</span></p></div>
-        <button class="cert-open" type="button" data-cert="ai-tcsion" aria-haspopup="dialog" aria-label="View certificate: AI for Real World Application"></button>
-      </li>
-    </ul>
+    <div class="cert-group">
+      <h3 data-reveal>Training</h3>
+      <ul class="certs" data-stagger>
+        <li class="cert glass" data-reveal>
+          <span class="cert-ico"><svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg></span>
+          <div><h4>PCB Design using KiCad, Prototype Development and Fabrication</h4><p><span class="by">Panimalar Engineering College (Dept. of ECE) with Crystal Clear Technology and Innovation</span></p><p class="when">3-day workshop, 25 to 27 Sep 2023</p><p class="cert-view" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg><span>View certificate</span></p></div>
+          <button class="cert-open" type="button" data-cert="pcb-kicad" aria-haspopup="dialog" aria-label="View certificate: PCB Design using KiCad, Prototype Development and Fabrication"></button>
+        </li>
+        <li class="cert glass" data-reveal>
+          <span class="cert-ico"><svg class="ico" aria-hidden="true"><use href="#i-radio"/></svg></span>
+          <div><h4>IoT Internship Program</h4><p><span class="by">Keltron Knowledge Centre, Trivandrum</span></p><p class="when">4 weeks, 3 to 30 Jun 2024</p><p class="cert-view" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg><span>View certificate</span></p></div>
+          <button class="cert-open" type="button" data-cert="iot-internship" aria-haspopup="dialog" aria-label="View certificate: IoT Internship Program"></button>
+        </li>
+      </ul>
+    </div>
+    <div class="cert-group">
+      <h3 data-reveal>Certifications</h3>
+      <ul class="certs" data-stagger>
+        <li class="cert glass" data-reveal>
+          <span class="cert-ico"><svg class="ico" aria-hidden="true"><use href="#i-term"/></svg></span>
+          <div><h4>Introduction to Python</h4><p><span class="by">Infosys Springboard</span></p><p class="when">Jun 2025</p><p class="cert-view" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg><span>View certificate</span></p></div>
+          <button class="cert-open" type="button" data-cert="python" aria-haspopup="dialog" aria-label="View certificate: Introduction to Python"></button>
+        </li>
+        <li class="cert glass" data-reveal>
+          <span class="cert-ico"><svg class="ico" aria-hidden="true"><use href="#i-award"/></svg></span>
+          <div><h4>Microsoft Azure SQL</h4><p><span class="by">Coursera, authorised by Microsoft</span></p><p class="when">Jun 2025</p><p class="cert-view" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg><span>View certificate</span></p></div>
+          <button class="cert-open" type="button" data-cert="azure-sql" aria-haspopup="dialog" aria-label="View certificate: Microsoft Azure SQL"></button>
+        </li>
+        <li class="cert glass" data-reveal>
+          <span class="cert-ico"><svg class="ico" aria-hidden="true"><use href="#i-award"/></svg></span>
+          <div><h4>Artificial Intelligence for Real World Application</h4><p><span class="by">TCS iON</span></p><p class="when">Certificate of participation, Dec 2023</p><p class="cert-view" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg><span>View certificate</span></p></div>
+          <button class="cert-open" type="button" data-cert="ai-tcsion" aria-haspopup="dialog" aria-label="View certificate: Artificial Intelligence for Real World Application"></button>
+        </li>
+      </ul>
+    </div>
   </section>
 
   <!-- EXTRACURRICULAR ACTIVITIES -->
@@ -888,7 +1053,7 @@ footer nav a{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;bor
           <li>Storytelling and transitions.</li>
           <li>Visual effects and professional presentation.</li>
         </ul>
-        <p class="extra-tool"><span>Tool</span>CapCut</p>
+        <p class="extra-tool"><span>Tool:</span> CapCut</p>
       </section>
       <section class="extra-group" aria-labelledby="ex-photo">
         <div class="extra-top"><span class="extra-ico"><svg class="ico" aria-hidden="true"><use href="#i-photo"/></svg></span><h3 id="ex-photo">Photo Editing</h3></div>
@@ -896,7 +1061,7 @@ footer nav a{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;bor
           <li>Image enhancement and retouching.</li>
           <li>Colour correction and visual composition.</li>
         </ul>
-        <p class="extra-tool"><span>Tool</span>Adobe Lightroom</p>
+        <p class="extra-tool"><span>Tool:</span> Adobe Lightroom</p>
       </section>
       <section class="extra-group" aria-labelledby="ex-cine">
         <div class="extra-top"><span class="extra-ico"><svg class="ico" aria-hidden="true"><use href="#i-cine"/></svg></span><h3 id="ex-cine">Cinematography</h3></div>
@@ -914,7 +1079,7 @@ footer nav a{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;bor
   <section class="sec" id="contact">
     <header class="sec-head" data-reveal>
       <h2><span class="via"></span>Contact me</h2>
-      <p class="sec-sub">I'm looking to design embedded hardware and firmware for IoT and space applications. Write to me here, or reach me directly.</p>
+      <p class="sec-sub">Open to Embedded Systems Engineer roles across embedded hardware, PCB design, firmware and IoT. Write to me here, or reach me directly.</p>
     </header>
     <div class="contact">
       <ul class="reach" data-reveal="left">
@@ -932,6 +1097,11 @@ footer nav a{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;bor
           <span class="reach-ico"><svg class="ico" aria-hidden="true"><use href="#i-in"/></svg></span>
           <div class="reach-txt"><span>LinkedIn</span><a href="https://www.linkedin.com/in/adwin-jannes-t-9a4121279" target="_blank" rel="noopener">linkedin.com/in/adwin-jannes-t-9a4121279</a></div>
           <button class="copy" type="button" data-copy="https://www.linkedin.com/in/adwin-jannes-t-9a4121279" aria-label="Copy LinkedIn address"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg></button>
+        </li>
+        <li class="glass">
+          <span class="reach-ico"><svg class="ico" aria-hidden="true"><use href="#i-git"/></svg></span>
+          <div class="reach-txt"><span>GitHub</span><a href="https://github.com/AdwinJannesT" target="_blank" rel="noopener">github.com/AdwinJannesT</a></div>
+          <button class="copy" type="button" data-copy="https://github.com/AdwinJannesT" aria-label="Copy GitHub address"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg></button>
         </li>
         <li class="glass reach-loc">
           <a class="reach-map" href="https://www.google.com/maps/place/RC+street/@8.2836257,77.2962534,16.98z/data=!4m15!1m8!3m7!1s0x3b045603496cf131:0x93be6c19fd88082!2sMekkamandapam,+Tamil+Nadu+629166!3b1!8m2!3d8.2834968!4d77.296542!16s%2Fm%2F0l8pscp!3m5!1s0x3b045735e2df9887:0xc038634f200b12f2!8m2!3d8.2834062!4d77.3034401!16s%2Fg%2F11lkfk2vpf" target="_blank" rel="noopener noreferrer" aria-label="Location: RC Street, Mekkamandapam, Kanyakumari District, Tamil Nadu, India. Opens Google Maps in a new tab">
@@ -973,13 +1143,27 @@ footer nav a{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;bor
 </main>
 
 <footer>
-  <span><span class="f-name">Adwin Jannes T</span>, Embedded Systems Engineer</span>
+  <span><span class="f-name">Adwin Jannes T</span>, Embedded Systems Engineer · PCB design, firmware and IoT</span>
   <nav aria-label="Links">
     <a href="mailto:kumar.adwin@gmail.com"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>Email</a>
     <a href="https://www.linkedin.com/in/adwin-jannes-t-9a4121279" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-in"/></svg>LinkedIn</a>
+    <a href="https://github.com/AdwinJannesT" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-git"/></svg>GitHub</a>
     <a href="#top"><svg class="ico" aria-hidden="true"><use href="#i-up"/></svg>Back to top</a>
   </nav>
 </footer>
+
+<dialog class="cv" id="bore-viewer" aria-labelledby="bv-title">
+  <div class="cv-panel" id="bv-panel">
+    <header class="cv-head">
+      <div class="cv-titles">
+        <h2 id="bv-title">Bore Motor Controller: how it works</h2>
+        <p>Interactive 3D walkthrough · illustration of the intended operation</p>
+      </div>
+      <button class="cv-btn cv-close" type="button" id="bv-close" aria-label="Close 3D walkthrough"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </header>
+    <div class="cv-stage bv-stage"><iframe class="bv-frame" id="bv-frame" title="Interactive 3D walkthrough of the bore motor controller" allow="fullscreen"></iframe></div>
+  </div>
+</dialog>
 
 <dialog class="cv" id="cert-viewer" aria-labelledby="cv-title">
   <div class="cv-panel" id="cv-panel">
@@ -1026,11 +1210,11 @@ const FORM_ENDPOINT = '';
 // Certifications: each card's data-cert value maps to its own PDF.
 // Paths are relative to index.html, so they work locally and on Netlify.
 const CERTIFICATES = {
-  'pcb-kicad': { title: 'PCB Design using KiCad, Prototype Development and Fabrication', issuer: 'Panimalar Engineering College', file: 'certificates/pcb-kicad.pdf' },
-  'python':    { title: 'Introduction and OOPS in Python', issuer: 'Infosys Springboard', file: 'certificates/python-certificate.pdf' },
-  'azure-sql': { title: 'SQL', issuer: 'Microsoft Azure, Coursera', file: 'certificates/microsoft-azure-sql.pdf' },
-  'ai-tcsion': { title: 'AI for Real World Application', issuer: 'TCS iON', file: 'certificates/ai-tcsion.pdf' },
-  'iot-internship': { title: 'IoT Training Internship', issuer: 'Keltron Knowledge Center, Trivandrum', file: 'certificates/iot-internship-keltron.pdf' }
+  'pcb-kicad': { title: 'PCB Design using KiCad, Prototype Development and Fabrication', issuer: 'Panimalar Engineering College with Crystal Clear Technology and Innovation', file: 'certificates/pcb-kicad.pdf' },
+  'python':    { title: 'Introduction to Python', issuer: 'Infosys Springboard', file: 'certificates/python-certificate.pdf' },
+  'azure-sql': { title: 'Microsoft Azure SQL', issuer: 'Coursera, authorised by Microsoft', file: 'certificates/microsoft-azure-sql.pdf' },
+  'ai-tcsion': { title: 'Artificial Intelligence for Real World Application', issuer: 'TCS iON (certificate of participation)', file: 'certificates/ai-tcsion.pdf' },
+  'iot-internship': { title: 'IoT Internship Program', issuer: 'Keltron Knowledge Centre, Trivandrum', file: 'certificates/iot-internship-keltron.pdf' }
 };
 // PDF.js is self-hosted (no CDN), loaded only when a certificate is first opened.
 const PDFJS = { lib: 'vendor/pdfjs/pdf.min.js', worker: 'vendor/pdfjs/pdf.worker.min.js', wasm: 'vendor/pdfjs/wasm/' };
@@ -1610,9 +1794,12 @@ function initAntenna() {
       const s = document.createElement('script'); s.src = box.dataset.model; s.async = true;
       s.onload = ok; s.onerror = () => no(new Error('model did not load')); document.head.appendChild(s);
     }).then(() => {
+      if (box.classList.contains('failed')) return;
       viewer = createAntennaViewer(stage, window.CST_ANTENNA_GLB, { autoRotate: spin });
       box.classList.add('ready');
     }).catch(fail);
+    // a model that never arrives (stalled network) falls back to the picture instead of loading forever
+    setTimeout(() => { if (!viewer && !box.classList.contains('failed')) fail(new Error('model load timed out')); }, 20000);
   }
   spinBtn.addEventListener('click', () => { spin = !spin; spinBtn.setAttribute('aria-pressed', String(spin)); if (viewer) viewer.setSpin(spin); });
   resetBtn.addEventListener('click', () => { if (viewer) viewer.reset(); });
@@ -2037,7 +2224,41 @@ function initCopy() {
   $('.reach')?.addEventListener('touchstart', () => {}, { passive: true }); // lets iOS show the :active card highlight on tap
 }
 
-const boot = [initName, initPcb, initAntenna, initReveal, initCounts, initScroll, initBgScroll, initPointer, initNav, initResume, initCertificates, initContact, initCopy, initTraces];
+/* ---------- bore motor controller: 3D walkthrough in a dialog ---------- */
+function initBoreViewer() {
+  const dlg = $('#bore-viewer'), frame = $('#bv-frame'), openers = $$('[data-bore-open]');
+  if (!dlg || !frame || !openers.length) return;
+  const SRC = 'projects/bore-motor-controller.html';
+  // no <dialog> support: open the walkthrough page itself
+  if (typeof dlg.showModal !== 'function') { openers.forEach(b => b.addEventListener('click', () => { location.href = SRC; })); return; }
+  const panel = $('#bv-panel'); let lastFocus = null, native = false;
+  openers.forEach(b => b.addEventListener('click', () => {
+    lastFocus = b;
+    frame.src = SRC;                                  // load only when asked for
+    document.documentElement.classList.add('cv-lock');
+    dlg.classList.add('max');                         // fills the window everywhere (iPhone has no element full screen)
+    dlg.showModal();
+    if (panel.requestFullscreen && document.fullscreenEnabled) panel.requestFullscreen().catch(() => {});
+    frame.addEventListener('load', () => { try { frame.contentWindow.focus(); } catch (_) {} }, { once: true });
+  }));
+  // opens straight into full screen; leaving full screen (Esc) closes the walkthrough
+  document.addEventListener('fullscreenchange', () => {
+    if (document.fullscreenElement === panel) native = true;
+    else if (native) { native = false; if (dlg.open) dlg.close(); }
+  });
+  $('#bv-close').addEventListener('click', () => dlg.close());
+  addEventListener('message', e => { if (e.origin === location.origin && e.source === frame.contentWindow && e.data === 'bore-viewer:close' && dlg.open) dlg.close(); });   // Esc pressed inside the 3D scene
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });   // click on the backdrop
+  dlg.addEventListener('close', () => {
+    if (document.fullscreenElement === panel) document.exitFullscreen().catch(() => {});
+    dlg.classList.remove('max');
+    frame.removeAttribute('src'); frame.src = 'about:blank';   // stop the 3D scene
+    document.documentElement.classList.remove('cv-lock');
+    if (lastFocus) lastFocus.focus({ preventScroll: true });
+  });
+}
+
+const boot = [initName, initPcb, initAntenna, initReveal, initCounts, initScroll, initBgScroll, initPointer, initNav, initResume, initCertificates, initBoreViewer, initContact, initCopy, initTraces];
 boot.forEach(fn => { try { fn(); } catch (err) { console.error(fn.name, err); } });
 })();
 </script>
