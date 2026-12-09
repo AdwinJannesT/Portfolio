@@ -561,19 +561,6 @@ footer nav a{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;bor
 .feat-h + .pts{margin:6px 0 10px}
 .bv-stage{padding:0;overflow:hidden}
 #project-bore .stats dd{font-size:clamp(1rem,1.6vw,1.2rem)}
-/* the details run long, so working principle and features sit under the visual: both columns end together */
-#project-bore{grid-template-areas:"vis body" "more body";grid-template-rows:auto 1fr;align-items:start;row-gap:clamp(20px,2.6vw,30px)}
-#project-bore .proj-vis{grid-area:vis}
-#project-bore .proj-body{grid-area:body}
-#project-bore .proj-more{grid-area:more}
-/* desktop: both columns start and end on the same line; the shorter one spreads its spare space evenly between its sections */
-@media (min-width:861px){
-  #project-bore .proj-body,#project-bore .proj-more{align-self:stretch;display:flex;flex-direction:column}
-  #project-bore .proj-body > dl.spec{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
-  #project-bore .proj-body > .chips{margin-top:14px}
-  #project-bore .proj-more{justify-content:space-between;gap:14px}
-}
-@media (max-width:860px){#project-bore{grid-template-areas:"vis" "body" "more";grid-template-rows:auto}}
 .bv-frame{display:block;width:100%;height:100%;border:0;background:#0a1628}
 .proj-photo{display:block;width:100%;height:auto;border-radius:var(--r-sm);border:1px solid rgba(53,217,242,.16);background:#050b14;box-shadow:0 18px 40px -24px rgba(0,0,0,.8)}
 /* training vs certifications */
@@ -891,7 +878,7 @@ footer nav a{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;bor
       </div>
     </article>
 
-    <article class="proj glass" id="project-bore" data-reveal>
+        <article class="proj glass" id="project-bore" data-reveal>
       <div class="proj-vis">
         <button class="bore-open" type="button" data-bore-open aria-haspopup="dialog" aria-label="Explore the interactive 3D walkthrough of the bore motor controller">
           <img class="proj-photo" src="assets/images/bore-motor-3d-preview.webp" width="1600" height="900" loading="lazy" decoding="async" alt="3D scene of the bore motor controller: cut-away borewell and pump, overhead tank, starter panel, controller enclosure, cell tower and a phone receiving text messages.">
@@ -901,43 +888,22 @@ footer nav a{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;bor
           <div><dt>Controller</dt><dd>ESP32</dd></div>
           <div><dt>GSM modem</dt><dd>SIM800L</dd></div>
           <div><dt>Sensing</dt><dd>Voltage + current</dd></div>
-          <div><dt>Switching</dt><dd>Relay → contactor</dd></div>
+          <div><dt>Switching</dt><dd>Relay &rarr; contactor</dd></div>
         </dl>
         <p class="fig-note">Still from the interactive 3D walkthrough. The walkthrough illustrates the intended operation; its messages and readings are examples, not test results.</p>
       </div>
-      <dl class="spec proj-more">
-          <div><dt>Working principle</dt><dd>The sensors report water level, motor current, mains voltage and contactor state to the ESP32. A text command or a missed call reaches the ESP32 through the GSM modem; after the number, PIN and safety checks, it switches relay K2, which drives contactor K1 and the motor, and replies by SMS.</dd></div>
-          <div><dt>Engineering features</dt><dd>
-            <p class="feat-h">Designed into the PCB</p>
-            <ul class="pts">
-              <li>ESP32-based processing with GSM communication over UART.</li>
-              <li>Voltage and current monitoring inputs, and a water-level input.</li>
-              <li>Motor switching through relay K2 and contactor K1.</li>
-            </ul>
-            <p class="feat-h">Planned in firmware, shown in the 3D walkthrough</p>
-            <ul class="pts">
-              <li>SMS-based motor control and missed-call operation.</li>
-              <li>PIN and authorised-number verification.</li>
-              <li>Motor protection, with a dry-run fault demonstration.</li>
-              <li>Watchdog-based recovery.</li>
-            </ul>
-          </dd></div>
-      </dl>
       <div class="proj-body">
         <p class="proj-kicker"><svg class="ico" aria-hidden="true"><use href="#i-mcu"/></svg>Internship project · Keltron · ESP32, GSM and PCB design</p>
         <h3>ESP32-Based Smart Bore Motor Controller</h3>
-        <p class="proj-sub">Embedded IoT-based remote borewell motor monitoring and control system.</p>
-        <p>An ESP32-based smart bore motor controller designed to operate a borewell pump remotely using SMS and missed-call commands, with safety monitoring and automatic fault handling.</p>
+        <p>An ESP32-based embedded IoT controller for remote borewell motor operation, designed for convenient control with built-in safety monitoring.</p>
         <dl class="spec">
-          <div><dt>Objective</dt><dd>Develop an ESP32-based remote borewell motor controller with SMS and missed-call operation and safety monitoring.</dd></div>
-          <div><dt>Status</dt><dd>Design stage: schematic and PCB (rev 0.1) designed in KiCad. Firmware and hardware testing come next.</dd></div>
-          <div><dt>Hardware</dt><dd><ul class="pts">
-            <li>ESP32-WROOM-32E controller with a SIM800L V2.0 GSM modem.</li>
-            <li>ZMPT101B voltage sensor and SCT-013-030 current sensor.</li>
-            <li>SRD-12VDC-SL-C relay switching contactor K1, and a water-level input.</li>
-            <li>LM2596 buck converter, 12 V to 5 V.</li>
+          <div><dt>Objective</dt><dd>Enable remote borewell motor control with SMS/missed-call commands and reliable safety monitoring.</dd></div>
+          <div><dt>System operation</dt><dd>The ESP32 reads water level, mains voltage, motor current and contactor state, validates SIM800L GSM (UART) commands, then drives relay K2/contactor K1 and sends an SMS status reply.</dd></div>
+          <div><dt>Hardware &amp; PCB design</dt><dd><ul class="pts">
+            <li>ESP32-WROOM-32E, SIM800L V2.0, ZMPT101B voltage sensor, SCT-013-030 current sensor and water-level input.</li>
+            <li>LM2596 12 V-to-5 V supply, relay/contactor switching stage, and KiCad schematic plus multilayer PCB layout (rev 0.1).</li>
           </ul></dd></div>
-          <div><dt>Software and tools</dt><dd>KiCad for the schematic and PCB. Planned: ESP32 firmware in Embedded C/C++, with UART and GSM communication to the modem.</dd></div>
+          <div><dt>Engineering features &amp; status</dt><dd>Planned Embedded C/C++ firmware includes PIN/authorised-number checks, motor protection (including dry-run handling) and watchdog recovery. Design stage; hardware testing follows.</dd></div>
         </dl>
         <h4 class="vh">Technologies</h4>
         <ul class="chips"><li class="chip">ESP32</li><li class="chip">SIM800L GSM</li><li class="chip">KiCad</li><li class="chip">Embedded C/C++</li><li class="chip">UART</li><li class="chip">IoT</li></ul>
@@ -946,9 +912,10 @@ footer nav a{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;bor
         </div>
       </div>
     </article>
+
   </section>
 
-  <!-- ENGINEERING CAPABILITIES -->
+<!-- ENGINEERING CAPABILITIES -->
   <section class="sec" id="capabilities">
     <header class="sec-head" data-reveal>
       <h2><span class="via"></span>Engineering capabilities</h2>
